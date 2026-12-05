@@ -1,14 +1,13 @@
-import spaces
+import os
+import uvicorn
 import gradio as gr
 from backend.main import app as fastapi_app
-
-@spaces.GPU
-def _gpu_hook():
-    return "ready"
 
 with gr.Blocks(title="NeuroRoute API") as demo:
     gr.Markdown("## NeuroRoute Adaptive AI Inference API (`SNH-AI-02`)\nBackend is live. Use `/api/health` or `/docs`.")
 
-demo.launch(prevent_thread_lock=True)
-demo.app.mount("/", fastapi_app)
-demo.block_thread()
+app = gr.mount_gradio_app(fastapi_app, demo, path="/ui")
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 7860))
+    uvicorn.run(app, host="0.0.0.0", port=port)
