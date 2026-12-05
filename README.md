@@ -4,7 +4,7 @@
 
 NeuroRoute is an adaptive inference engine. Instead of sending every query through one fixed model (`Input → Model → Output`), it designs a computational pathway for each query: which model runs, whether retrieval or a tool is needed, whether a second model should verify the answer, how much budget to spend, and when to stop. Each decision is made at run time, and every request is logged with its route, latency, token usage, estimated cost and confidence.
 
-- Live frontend: neuro-route-self-optimizing-ai-inference-architectur-gvwtnr2vi.vercel.app
+- Live frontend: https://neuro-route-self-optimizing-ai-inference-architectur-ocvmixij5.vercel.app
 - Live backend API: https://nandkishor-ux-neuroroute-api.hf.space
 - Repository: https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture
 
