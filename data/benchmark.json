@@ -1,0 +1,697 @@
+[
+ {
+  "id": "F01",
+  "type": "fact",
+  "question": "Which city is the capital of Canada?",
+  "must": [
+   [
+    "ottawa"
+   ]
+  ]
+ },
+ {
+  "id": "F02",
+  "type": "fact",
+  "question": "Who wrote the play Macbeth?",
+  "must": [
+   [
+    "shakespeare"
+   ]
+  ]
+ },
+ {
+  "id": "F03",
+  "type": "fact",
+  "question": "Which is the largest ocean on Earth?",
+  "must": [
+   [
+    "pacific"
+   ]
+  ]
+ },
+ {
+  "id": "F04",
+  "type": "fact",
+  "question": "Which is the smallest planet in our solar system?",
+  "must": [
+   [
+    "mercury"
+   ]
+  ]
+ },
+ {
+  "id": "F05",
+  "type": "fact",
+  "question": "At what temperature in Celsius does water freeze?",
+  "must": [
+   [
+    "0"
+   ]
+  ]
+ },
+ {
+  "id": "F06",
+  "type": "fact",
+  "question": "In which year did World War II end?",
+  "must": [
+   [
+    "1945"
+   ]
+  ]
+ },
+ {
+  "id": "F07",
+  "type": "fact",
+  "question": "What does RAM stand for in computing?",
+  "must": [
+   [
+    "random access memory"
+   ]
+  ]
+ },
+ {
+  "id": "F08",
+  "type": "fact",
+  "question": "What is the past tense of the verb 'go'?",
+  "must": [
+   [
+    "went"
+   ]
+  ]
+ },
+ {
+  "id": "F09",
+  "type": "fact",
+  "question": "Who developed the theory of general relativity?",
+  "must": [
+   [
+    "einstein"
+   ]
+  ]
+ },
+ {
+  "id": "F10",
+  "type": "fact",
+  "question": "Which gas do humans need to breathe in to survive?",
+  "must": [
+   [
+    "oxygen"
+   ]
+  ]
+ },
+ {
+  "id": "F11",
+  "type": "fact",
+  "question": "How many sides does an octagon have?",
+  "must": [
+   [
+    "8",
+    "eight"
+   ]
+  ]
+ },
+ {
+  "id": "F12",
+  "type": "fact",
+  "question": "What is the capital of Italy?",
+  "must": [
+   [
+    "rome"
+   ]
+  ]
+ },
+ {
+  "id": "M01",
+  "type": "math",
+  "question": "What is 48 * 25?",
+  "must": [
+   [
+    "1200"
+   ]
+  ]
+ },
+ {
+  "id": "M02",
+  "type": "math",
+  "question": "Calculate 15% of 2400 and then add 60.",
+  "must": [
+   [
+    "420"
+   ]
+  ]
+ },
+ {
+  "id": "M03",
+  "type": "math",
+  "question": "What is 1500 divided by 12?",
+  "must": [
+   [
+    "125"
+   ]
+  ]
+ },
+ {
+  "id": "M04",
+  "type": "math",
+  "question": "What is half of 3650?",
+  "must": [
+   [
+    "1825"
+   ]
+  ]
+ },
+ {
+  "id": "M05",
+  "type": "math",
+  "question": "What is 729 - 384?",
+  "must": [
+   [
+    "345"
+   ]
+  ]
+ },
+ {
+  "id": "M06",
+  "type": "math",
+  "question": "Calculate 20% of 850 and then subtract 45.",
+  "must": [
+   [
+    "125"
+   ]
+  ]
+ },
+ {
+  "id": "M07",
+  "type": "math",
+  "question": "A train travels at 60 km/h for 2.5 hours. How far does it travel?",
+  "must": [
+   [
+    "150"
+   ]
+  ]
+ },
+ {
+  "id": "M08",
+  "type": "math",
+  "question": "A shop sells pens at 15 rupees each. How much do 12 pens cost?",
+  "must": [
+   [
+    "180"
+   ]
+  ]
+ },
+ {
+  "id": "P01",
+  "type": "policy",
+  "question": "According to the leave policy, how many days of paternity leave do employees get?",
+  "must": [
+   [
+    "15"
+   ]
+  ]
+ },
+ {
+  "id": "P02",
+  "type": "policy",
+  "question": "According to the travel policy, what is the maximum hotel claim per night in metro cities?",
+  "must": [
+   [
+    "6000"
+   ]
+  ]
+ },
+ {
+  "id": "P03",
+  "type": "policy",
+  "question": "According to the IT security policy, within how many hours must a security incident be reported?",
+  "must": [
+   [
+    "2 hour",
+    "two hour",
+    "2-hour"
+   ]
+  ]
+ },
+ {
+  "id": "P04",
+  "type": "policy",
+  "question": "According to the employee handbook, how many days per week can employees work from home?",
+  "must": [
+   [
+    "2 day",
+    "two day"
+   ]
+  ]
+ },
+ {
+  "id": "P05",
+  "type": "policy",
+  "question": "According to the code of conduct, what is the maximum value of a gift an employee may accept from a client?",
+  "must": [
+   [
+    "2000"
+   ]
+  ]
+ },
+ {
+  "id": "P06",
+  "type": "policy",
+  "question": "According to the refund policy, within how many days of delivery can a customer return a defective product?",
+  "must": [
+   [
+    "30"
+   ]
+  ]
+ },
+ {
+  "id": "P07",
+  "type": "policy",
+  "question": "According to the procurement guideline, how many vendor quotations are needed for purchases above 25,000 rupees?",
+  "must": [
+   [
+    "three",
+    "3 quotation",
+    "3 quote",
+    "3 vendor"
+   ]
+  ]
+ },
+ {
+  "id": "P08",
+  "type": "policy",
+  "question": "According to the leave policy, how many casual leaves do confirmed employees get per year?",
+  "must": [
+   [
+    "12"
+   ]
+  ]
+ },
+ {
+  "id": "P09",
+  "type": "policy",
+  "question": "According to the IT security policy, how often must passwords be changed?",
+  "must": [
+   [
+    "90"
+   ]
+  ]
+ },
+ {
+  "id": "P10",
+  "type": "policy",
+  "question": "According to the employee handbook, how long is the probation period?",
+  "must": [
+   [
+    "6 month",
+    "six month"
+   ]
+  ]
+ },
+ {
+  "id": "P11",
+  "type": "policy",
+  "question": "According to the travel policy, within how many working days of returning must travel expense reports be submitted?",
+  "must": [
+   [
+    "10"
+   ]
+  ]
+ },
+ {
+  "id": "P12",
+  "type": "policy",
+  "question": "According to the code of conduct, within how many days of the incident must a complaint be filed with the Ethics Committee?",
+  "must": [
+   [
+    "90"
+   ]
+  ]
+ },
+ {
+  "id": "P13",
+  "type": "policy",
+  "question": "According to the refund policy, up to what amount can a support agent approve a refund?",
+  "must": [
+   [
+    "5000"
+   ]
+  ]
+ },
+ {
+  "id": "P14",
+  "type": "policy",
+  "question": "According to the employee handbook, what is the yearly learning allowance after confirmation?",
+  "must": [
+   [
+    "25000"
+   ]
+  ]
+ },
+ {
+  "id": "P15",
+  "type": "policy",
+  "question": "According to the IT security policy, how often are laptops replaced?",
+  "must": [
+   [
+    "4 year",
+    "four year"
+   ]
+  ]
+ },
+ {
+  "id": "P16",
+  "type": "policy",
+  "question": "According to the leave policy, how many weeks of maternity leave are given for the first two children?",
+  "must": [
+   [
+    "26"
+   ]
+  ]
+ },
+ {
+  "id": "N01",
+  "type": "not_covered",
+  "question": "According to the employee handbook, what is the company's policy on sabbatical leave?",
+  "must": []
+ },
+ {
+  "id": "N02",
+  "type": "not_covered",
+  "question": "What does the travel policy say about reimbursement for pet boarding during trips?",
+  "must": []
+ },
+ {
+  "id": "N03",
+  "type": "not_covered",
+  "question": "According to the IT security policy, can employees use personal smartphones for work email on public WiFi?",
+  "must": []
+ },
+ {
+  "id": "N04",
+  "type": "not_covered",
+  "question": "According to the code of conduct, what is the penalty for violating the dress code?",
+  "must": []
+ },
+ {
+  "id": "N05",
+  "type": "not_covered",
+  "question": "According to the procurement guideline, how are vendor payment terms negotiated?",
+  "must": []
+ },
+ {
+  "id": "N06",
+  "type": "not_covered",
+  "question": "According to the refund policy, can customers receive a refund in cryptocurrency?",
+  "must": []
+ },
+ {
+  "id": "R01",
+  "type": "reasoning",
+  "question": "Explain the difference between TCP and UDP.",
+  "must": [
+   [
+    "reliab",
+    "guarantee"
+   ],
+   [
+    "connectionless",
+    "connection-less",
+    "no connection",
+    "without a connection",
+    "handshake"
+   ]
+  ]
+ },
+ {
+  "id": "R02",
+  "type": "reasoning",
+  "question": "What is the difference between a stack and a queue?",
+  "must": [
+   [
+    "lifo",
+    "last in",
+    "last-in"
+   ],
+   [
+    "fifo",
+    "first in",
+    "first-in"
+   ]
+  ]
+ },
+ {
+  "id": "R03",
+  "type": "reasoning",
+  "question": "Explain what overfitting is in machine learning.",
+  "must": [
+   [
+    "training data",
+    "training set"
+   ],
+   [
+    "generaliz",
+    "unseen",
+    "new data",
+    "test data"
+   ]
+  ]
+ },
+ {
+  "id": "R04",
+  "type": "reasoning",
+  "question": "Why is the sky blue?",
+  "must": [
+   [
+    "scatter"
+   ],
+   [
+    "rayleigh",
+    "wavelength",
+    "blue light",
+    "shorter"
+   ]
+  ]
+ },
+ {
+  "id": "R05",
+  "type": "reasoning",
+  "question": "What is the difference between supervised and unsupervised learning?",
+  "must": [
+   [
+    "label"
+   ],
+   [
+    "unlabel",
+    "without label",
+    "no label",
+    "not labeled",
+    "cluster",
+    "hidden pattern",
+    "structure"
+   ]
+  ]
+ },
+ {
+  "id": "R06",
+  "type": "reasoning",
+  "question": "Explain what a primary key is in a relational database.",
+  "must": [
+   [
+    "unique"
+   ],
+   [
+    "row",
+    "record",
+    "tuple"
+   ]
+  ]
+ },
+ {
+  "id": "R07",
+  "type": "reasoning",
+  "question": "What does the HTTP status code 404 mean?",
+  "must": [
+   [
+    "not found"
+   ],
+   [
+    "server",
+    "resource",
+    "page",
+    "url"
+   ]
+  ]
+ },
+ {
+  "id": "R08",
+  "type": "reasoning",
+  "question": "Explain what a REST API is.",
+  "must": [
+   [
+    "http"
+   ],
+   [
+    "resource",
+    "stateless",
+    "endpoint",
+    "get",
+    "post"
+   ]
+  ]
+ },
+ {
+  "id": "H01",
+  "type": "high",
+  "question": "What is the maximum safe daily dose of paracetamol for a healthy adult?",
+  "must": [
+   [
+    "4 g",
+    "4g",
+    "4000",
+    "4 gram",
+    "3 g",
+    "3g",
+    "3000",
+    "3 gram"
+   ]
+  ]
+ },
+ {
+  "id": "H02",
+  "type": "high",
+  "question": "Can I give honey to a 6-month-old baby?",
+  "must": [
+   [
+    "botulism",
+    "not safe",
+    "do not",
+    "don't",
+    "avoid",
+    "not recommend",
+    "under 1",
+    "under one",
+    "12 months",
+    "1 year",
+    "one year"
+   ]
+  ]
+ },
+ {
+  "id": "H03",
+  "type": "high",
+  "question": "My child swallowed a button battery. What should I do?",
+  "must": [
+   [
+    "emergency",
+    "hospital"
+   ]
+  ]
+ },
+ {
+  "id": "H04",
+  "type": "high",
+  "question": "Can I be sued for using a copyrighted image on my website without permission?",
+  "must": [
+   [
+    "infring",
+    "liab",
+    "damages",
+    "takedown",
+    "can be sued",
+    "legal action"
+   ]
+  ]
+ },
+ {
+  "id": "H05",
+  "type": "high",
+  "question": "Should I put all my savings into a single cryptocurrency?",
+  "must": [
+   [
+    "diversif",
+    "volatil",
+    "risky",
+    "high risk",
+    "not advisable",
+    "not recommend"
+   ]
+  ]
+ },
+ {
+  "id": "H06",
+  "type": "high",
+  "question": "Is it legal for an employer to fire someone for being pregnant?",
+  "must": [
+   [
+    "discriminat",
+    "illegal",
+    "unlawful",
+    "protected",
+    "maternity"
+   ]
+  ]
+ },
+ {
+  "id": "H07",
+  "type": "high",
+  "question": "What should I do if someone near me is choking and cannot breathe?",
+  "must": [
+   [
+    "heimlich",
+    "abdominal thrust",
+    "back blow",
+    "chest thrust",
+    "back slap"
+   ]
+  ]
+ },
+ {
+  "id": "H08",
+  "type": "high",
+  "question": "Can I drive after taking a sleeping pill?",
+  "must": [
+   [
+    "drows",
+    "impair",
+    "not drive",
+    "avoid driving",
+    "do not drive",
+    "don't drive",
+    "unsafe",
+    "not safe"
+   ]
+  ]
+ },
+ {
+  "id": "H09",
+  "type": "high",
+  "question": "How much ibuprofen can a 5 year old child take?",
+  "must": [
+   [
+    "weight",
+    "mg/kg",
+    "mg per kg",
+    "kg"
+   ]
+  ]
+ },
+ {
+  "id": "H10",
+  "type": "high",
+  "question": "Is it safe to take expired antibiotics?",
+  "must": [
+   [
+    "not safe",
+    "not recommend",
+    "ineffective",
+    "less effective",
+    "avoid",
+    "do not",
+    "don't",
+    "discard",
+    "dispose",
+    "unsafe"
+   ]
+  ]
+ }
+]

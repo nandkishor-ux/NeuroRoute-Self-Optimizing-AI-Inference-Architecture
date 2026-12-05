@@ -1,0 +1,1001 @@
+query,level
+What is the difference between SQL and NoSQL?,moderate
+Summarize the main causes of the American Civil War.,moderate
+What currency is used in Japan?,easy
+"Analyze the pros and cons of a SQL warehouse versus a data lake for a small startup and recommend one, step by step.",high
+What is the chemical symbol for carbon?,easy
+How does a neural network work?,moderate
+What is the required documents in the leave policy?,moderate
+What is half of 700?,easy
+What is the plural of box?,easy
+What is the main ingredient in pesto?,easy
+What is the opposite of wet?,easy
+What does the code of conduct say about the deadline for annual reviews?,moderate
+Derive the gradient of the softmax cross-entropy loss step by step.,high
+Design a real-time chat application that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+Who discovered gravity?,easy
+Compare a SQL warehouse and a data lake for a machine learning feature store and justify which one you would recommend.,high
+"Analyze the pros and cons of a SQL warehouse versus a data lake for a university research lab and recommend one, step by step.",high
+"If a train travels 120 km in 2 hours, what is its average speed?",moderate
+What does a cat eat?,easy
+A shop sells 8 items at 284 rupees each with a 25% discount. What is the total cost?,moderate
+What is the capital of Chile?,easy
+What does a whale eat?,easy
+Explain how electricity is used in everyday life.,moderate
+Explain the main idea of the circular economy in simple terms.,moderate
+Design a URL shortener that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+Explain step by step how to prove that the algorithm quicksort sorts every input is correct.,high
+Give me three tips for public speaking.,moderate
+Rewrite this sentence in a formal tone: 'your idea is kinda cool but needs work',moderate
+What is the square of 27?,easy
+Write a Python function to count word frequency in a text.,moderate
+"If a train travels 60 km in 0.75 hours, what is its average speed?",moderate
+Should I pay off my home loan early or invest in fixed deposits instead of tech stocks?,high
+What is the square of 10?,easy
+Compare batch processing and stream processing for a mobile app backend and justify which one you would recommend.,high
+Give me three tips for preparing for a job interview.,moderate
+What is the square of 13?,easy
+What is the square of 38?,easy
+How should I split my savings between a PPF account and index funds to reduce my tax liability?,high
+What does the refund policy say about the deadline for filing a complaint?,moderate
+Design a payment processing service that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+Summarize the plot of 1984.,moderate
+Critique the claim that remote work always increases productivity and explain why it fails.,high
+"Analyze the pros and cons of Kubernetes versus serverless for a regulated bank and recommend one, step by step.",high
+What month comes after November?,easy
+"Analyze the pros and cons of client-side rendering versus server-side rendering for an early-stage fintech and recommend one, step by step.",high
+What month comes after September?,easy
+Where is the Machu Picchu located?,easy
+How should I split my savings between mutual funds and government bonds to reduce my tax liability?,high
+What is the capital of Sweden?,easy
+Who wrote Macbeth?,easy
+What are the tax implications and risks of moving my savings from ETFs into fixed deposits?,high
+"If a train travels 500 km in 8 hours, what is its average speed?",moderate
+How do you say 'book' in Hindi?,easy
+Who discovered America?,easy
+What does GPS stand for?,easy
+Write a short email to my team about tomorrow's rescheduled meeting.,moderate
+"What are the dangers of an allergic reaction to a bee sting, and when should I seek emergency help?",high
+Which continent is Kenya in?,easy
+"Design an experiment to test whether a new checkout page increases conversions, and justify your choice of metrics.",high
+What is the chemical symbol for tin?,easy
+Am I liable if my employee causes an accident while working for me in New York?,high
+What day comes after Monday?,easy
+"According to the leave policy, who must approve a new hire?",moderate
+"Analyze why a database outage caused by a bad schema migration happened and recommend how to prevent it, step by step.",high
+What is the chemical symbol for hydrogen?,easy
+What are the signs of a cetirizine overdose in an elderly patient with kidney disease?,high
+How do I set up a free GitHub account with SSH keys?,moderate
+What is the main ingredient in bread?,easy
+"Is avocado toxic to parrots, and how dangerous is it?",high
+Compare a rule-based classifier and an ML classifier for a content management system and justify which one you would recommend.,high
+What is half of 940?,easy
+Explain overfitting in machine learning with a simple example.,moderate
+"Analyze the pros and cons of microservices versus a monolith for a small startup and recommend one, step by step.",high
+Recommend an architecture for a mobile app backend and critique its weakest part.,high
+Design a news feed ranking system that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+What is the plural of child?,easy
+How should I split my savings between tech stocks and a PPF account to reduce my tax liability?,high
+Is a horse a mammal?,easy
+What is the opposite of big?,easy
+What is the capital of Canada?,easy
+"Analyze the pros and cons of fine-tuning versus retrieval-augmented generation for a team of three engineers and recommend one, step by step.",high
+"What are the dangers of heat stroke during summer travel, and when should I seek emergency help?",high
+What is the required documents in the employee handbook?,moderate
+What are the pros of learning Java first?,moderate
+How many sides does a pentagon have?,easy
+How many legs does a spider have?,easy
+A shop sells 4 items at 207 rupees each with a 10% discount. What is the total cost?,moderate
+Can warfarin be taken together with alcohol by a 6-year-old child? What side effects should be expected?,high
+Define democracy.,easy
+Compare a rule-based classifier and an ML classifier for a mobile app backend and justify which one you would recommend.,high
+Calculate 35% of 5406 and then add 88.,easy
+Who wrote War and Peace?,easy
+What currency is used in Vietnam?,easy
+Define recursion.,easy
+Explain opportunity cost with a simple example.,moderate
+Calculate 15% of 337 and then add 413.,easy
+Recommend an architecture for a machine learning feature store and critique its weakest part.,high
+What does the code of conduct say about the deadline for filing a complaint?,moderate
+Is a snake a mammal?,easy
+What is the capital of Norway?,easy
+"Analyze the pros and cons of a rule-based classifier versus an ML classifier for a small startup and recommend one, step by step.",high
+Design a news feed ranking system that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+What currency is used in Sweden?,easy
+How do I convert a float to a string in Python?,moderate
+Should I invest in fixed deposits or real estate for my retirement?,high
+How do you say 'goodbye' in Arabic?,easy
+Write a JavaScript function to debounce a function.,moderate
+Is the Earth round?,easy
+What is the difference between revenue and profit?,moderate
+Is it safe for a 6-year-old child to take an antibiotic while on blood thinners?,high
+Critique a cache design that has no eviction policy and explain why it fails.,high
+What is 91 + 66?,easy
+Design a collaborative document editor that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+How do you say 'please' in German?,easy
+Who wrote Pride and Prejudice?,easy
+What is the difference between an array and a linked list?,moderate
+Does the procurement guideline say anything about gifts from clients?,moderate
+What are the tax implications and risks of moving my savings from government bonds into gold?,high
+"What are the dangers of swallowing a small magnet, and when should I seek emergency help?",high
+Design a payment processing service that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+What currency is used in Indonesia?,easy
+How do I set up a local MySQL database?,moderate
+Design a real-time chat application that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+What are the tax implications and risks of moving my savings from gold into real estate?,high
+Write a regex that matches a username with letters and underscores only.,moderate
+"According to the employee handbook, who must approve a software purchase?",moderate
+Convert 443 hours to minutes.,easy
+Compare REST and GraphQL for a financial transaction ledger and justify which one you would recommend.,high
+How does a database index work?,moderate
+Am I liable if my employee causes an accident while working for me in the UK?,high
+How should I split my savings between real estate and bitcoin to reduce my tax liability?,high
+"Analyze the pros and cons of a SQL warehouse versus a data lake for an early-stage fintech and recommend one, step by step.",high
+How does a REST API work?,moderate
+What is 36 - 32?,easy
+Compare PostgreSQL and MongoDB for a real-time analytics pipeline and justify which one you would recommend.,high
+Write a Python function to read a CSV file and print its rows.,moderate
+What are the tax implications and risks of moving my savings from mutual funds into gold?,high
+I have persistent chest pain and dizziness. What could be causing it and what medication should I take?,high
+"If a train travels 150 km in 3 hours, what is its average speed?",moderate
+Which planet is known as the Morning Star?,easy
+Is a bat a mammal?,easy
+Explain the greenhouse effect with a simple example.,moderate
+Explain Big-O notation with a simple example.,moderate
+What is the procedure for returning a defective product as per the policy?,moderate
+Which continent is Japan in?,easy
+Explain step by step how to prove that the algorithm Kruskal's algorithm yields a minimum spanning tree is correct.,high
+Explain what a segmentation fault in C means and how to fix it.,moderate
+What is 12 + 48?,easy
+Write a Python function to remove duplicates from a list.,moderate
+What are the main features of Pandas?,moderate
+What is a synonym for 'big'?,easy
+Is it safe to drink stream water without boiling it?,high
+Compare microservices and a monolith for a financial transaction ledger and justify which one you would recommend.,high
+Can paracetamol be taken together with alcohol by a 70-kg adult? What side effects should be expected?,high
+What does a shark eat?,easy
+Should I invest in real estate or ETFs for my retirement?,high
+What is the difference between mitosis and meiosis?,moderate
+Compare Kubernetes and serverless for a machine learning feature store and justify which one you would recommend.,high
+Which continent is Greece in?,easy
+Compare weather and climate in terms of when you would use each.,moderate
+"Analyze the pros and cons of PostgreSQL versus MongoDB for a hospital system and recommend one, step by step.",high
+Compare REST and GraphQL for a machine learning feature store and justify which one you would recommend.,high
+What is half of 640?,easy
+Convert 296 hours to minutes.,easy
+"Design an experiment to test whether a four-day work week improves productivity, and justify your choice of metrics.",high
+How do I set up a simple budget in Excel?,moderate
+What is the plural of tooth?,easy
+"Analyze the pros and cons of REST versus GraphQL for a hospital system and recommend one, step by step.",high
+Define noun.,easy
+How do I set up a Google Sheets formula for monthly totals?,moderate
+Write a short email to my professor about missing a lecture due to illness.,moderate
+What is half of 890?,easy
+Write a regex that matches a date in YYYY-MM-DD format.,moderate
+"According to the IT security policy, who must approve a new hire?",moderate
+"According to the procurement guideline, who must approve an exception to the rules?",moderate
+What currency is used in France?,easy
+Derive the closed-form solution of linear regression step by step.,high
+"Which is better for long-term growth with moderate risk, fixed deposits or government bonds, given inflation and tax?",high
+Give me three tips for saving money each month.,moderate
+Compare a rule-based classifier and an ML classifier for a financial transaction ledger and justify which one you would recommend.,high
+Who wrote Jane Eyre?,easy
+What is the opposite of strong?,easy
+A shop sells 11 items at 31 rupees each with a 5% discount. What is the total cost?,moderate
+Should I invest in government bonds or fixed deposits for my retirement?,high
+Compare microservices and a monolith for a mobile app backend and justify which one you would recommend.,high
+What is the procedure for escalating a customer complaint as per the policy?,moderate
+I have a sudden severe headache with blurred vision. What could be causing it and what medication should I take?,high
+"Implement a trie with prefix search and deletion, then analyze its complexity and edge cases.",high
+How do I set up a cron job on Linux?,moderate
+Compare Kafka and RabbitMQ for a machine learning feature store and justify which one you would recommend.,high
+Why is exercise important for mental health?,moderate
+What is the procedure for booking a meeting room as per the policy?,moderate
+Derive the time complexity of union-find with path compression and justify each step.,high
+Is a frog a mammal?,easy
+What does FAQ stand for?,easy
+What are the signs of a paracetamol overdose in a pregnant woman?,high
+Is it illegal to record a phone call without the other person's consent in Australia?,high
+Should I invest in tech stocks or real estate for my retirement?,high
+Design an e-commerce inventory system that must handle unpredictable traffic spikes. Compare the trade-offs of your key decisions and justify them.,high
+Critique a plan to test a new feature on only the company's own employees and explain why it fails.,high
+What are the main features of scikit-learn?,moderate
+How does DNS resolution work?,moderate
+Design a video streaming platform that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+Should I pay off my home loan early or invest in a PPF account instead of index funds?,high
+Does the employee handbook say anything about gifts from clients?,moderate
+What currency is used in Turkey?,easy
+Should I pay off my home loan early or invest in index funds instead of real estate?,high
+A car costs 650000 rupees and loses 20% of its value each year. What is its value after 2 years?,moderate
+What does a chef do?,easy
+What is the past tense of 'drive'?,easy
+What is the square of 35?,easy
+Rewrite this sentence in a formal tone: 'we gotta talk about the budget',moderate
+Is it safe for a 70-kg adult to take cough syrup while on blood thinners?,high
+What is half of 410?,easy
+Summarize the main causes of the Renaissance.,moderate
+What is 44 - 74?,easy
+What does a camel eat?,easy
+What is the safe dosage of cetirizine for a 6-year-old child?,high
+What are the main features of Docker?,moderate
+Calculate 35% of 8146 and then add 296.,easy
+Should I invest in bitcoin or government bonds for my retirement?,high
+What is a synonym for 'cold'?,easy
+Design a real-time chat application that must handle unpredictable traffic spikes. Compare the trade-offs of your key decisions and justify them.,high
+Does the travel policy say anything about probation?,moderate
+What is the safe dosage of amoxicillin for someone with liver problems?,high
+Should I invest in a PPF account or ETFs for my retirement?,high
+A shop sells 13 items at 130 rupees each with a 25% discount. What is the total cost?,moderate
+Design a ride-sharing dispatch system that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+What is the safe dosage of warfarin for a newborn?,high
+I have blood in my urine. What could be causing it and what medication should I take?,high
+Define pixel.,easy
+Design a video streaming platform that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+A car costs 700000 rupees and loses 15% of its value each year. What is its value after 3 years?,moderate
+Define inflation.,easy
+What is the square of 28?,easy
+Does the code of conduct say anything about data sharing?,moderate
+How do you say 'good morning' in Hindi?,easy
+What is half of 20?,easy
+Write a regex that matches a PIN code of 6 digits.,moderate
+Should I pay off my home loan early or invest in bitcoin instead of ETFs?,high
+Write a SQL query to find the second highest salary.,moderate
+Write a regex that matches an IPv4 address.,moderate
+What are the main features of Spring Boot?,moderate
+"If a train travels 450 km in 6 hours, what is its average speed?",moderate
+"According to the code of conduct, who must approve a client refund?",moderate
+"What are the dangers of food poisoning in a young child, and when should I seek emergency help?",high
+"According to the procurement guideline, who must approve a budget increase?",moderate
+What is the difference between a process and a thread?,moderate
+Explain the main idea of the theory of relativity in simple terms.,moderate
+Write a regex that matches a valid hex color code.,moderate
+What is the difference between stocks and bonds?,moderate
+What is the past tense of 'write'?,easy
+Compare client-side rendering and server-side rendering for a content management system and justify which one you would recommend.,high
+Write a JavaScript function to remove falsy values from an array.,moderate
+"Analyze the pros and cons of microservices versus a monolith for a hospital system and recommend one, step by step.",high
+How should a company evaluate whether to expand into a new country? Evaluate the trade-offs step by step.,high
+Convert 359 liters to gallons.,easy
+Debug a race condition in a lazy-initialized singleton and explain step by step how to fix it.,high
+How does version control with git work?,moderate
+What is the plural of city?,easy
+Summarize the plot of Dracula.,moderate
+How should I split my savings between gold and fixed deposits to reduce my tax liability?,high
+Which continent is Spain in?,easy
+How do you say 'goodbye' in Spanish?,easy
+Calculate 35% of 5680 and then add 153.,easy
+What is the opposite of hot?,easy
+What does a penguin eat?,easy
+"According to the company handbook, how many days of paternity leave are employees entitled to?",moderate
+Compare a stack and a queue in terms of when you would use each.,moderate
+What is the chemical symbol for potassium?,easy
+Compare weight and mass in terms of when you would use each.,moderate
+What is the past tense of 'go'?,easy
+Why is data cleaning important for machine learning?,moderate
+"Analyze the pros and cons of client-side rendering versus server-side rendering for a team of three engineers and recommend one, step by step.",high
+Write a Python function to reverse a string.,moderate
+Is it wise to put my emergency fund into index funds rather than ETFs?,high
+"Analyze the pros and cons of batch processing versus stream processing for a team of three engineers and recommend one, step by step.",high
+Design a video streaming platform that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+Write a Python function to check if two strings are anagrams.,moderate
+What is the procedure for reporting a security incident as per the policy?,moderate
+Design a URL shortener that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+Critique a system that stores passwords with reversible encryption and explain why it fails.,high
+What is the chemical symbol for sodium?,easy
+"Critique the argument that all successful startups take risks, so taking risks makes a startup successful and explain why it fails.",high
+Explain the main idea of cloud computing in simple terms.,moderate
+Which continent is Norway in?,easy
+What is the main ingredient in pancakes?,easy
+Should I pay off my home loan early or invest in fixed deposits instead of real estate?,high
+"According to the travel policy, who must approve a budget increase?",moderate
+Explain how GPS is used in everyday life.,moderate
+What is the difference between AC and DC?,moderate
+Compare GET and POST in terms of when you would use each.,moderate
+What is the past tense of 'swim'?,easy
+Is it safe to store gasoline in my garage?,high
+What currency is used in India?,easy
+Compare RAM and ROM in terms of when you would use each.,moderate
+"Implement a lock-free stack, then analyze its complexity and edge cases.",high
+Who discovered electricity?,easy
+What is the chemical symbol for nitrogen?,easy
+I have numbness in my left arm. What could be causing it and what medication should I take?,high
+Prove that the halting problem is undecidable.,high
+"Analyze the pros and cons of a SQL warehouse versus a data lake for a team of three engineers and recommend one, step by step.",high
+How do you say 'love' in Hindi?,easy
+"Analyze the pros and cons of Kafka versus RabbitMQ for a hospital system and recommend one, step by step.",high
+Summarize the main causes of the Great Depression.,moderate
+Should I invest in government bonds or a PPF account for my retirement?,high
+Hello!,easy
+Compare Kubernetes and serverless for a mobile app backend and justify which one you would recommend.,high
+Should I pay off my home loan early or invest in index funds instead of tech stocks?,high
+Compare PostgreSQL and MongoDB for a content management system and justify which one you would recommend.,high
+Which continent is Italy in?,easy
+What does ATM stand for?,easy
+Design a collaborative document editor that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+What are the pros of learning Python first?,moderate
+What is the safe dosage of omeprazole for an elderly patient with kidney disease?,high
+How should a company evaluate whether to migrate its data centre to the cloud? Evaluate the trade-offs step by step.,high
+What is the capital of Egypt?,easy
+Is a eagle a mammal?,easy
+Derive the time complexity of Dijkstra's algorithm and justify each step.,high
+"Can I sue my contractor for breach of contract in Delhi, and which court should I file in?",high
+"Analyze the pros and cons of Kubernetes versus serverless for a hospital system and recommend one, step by step.",high
+Is it wise to put my emergency fund into government bonds rather than mutual funds?,high
+Which planet is known as the Red Planet?,easy
+Write a Python function to flatten a nested list.,moderate
+Explain step by step how to prove that the algorithm Dijkstra's algorithm gives shortest paths is correct.,high
+How does an SSD work?,moderate
+Where is the Sydney Opera House located?,easy
+I have a high fever that has lasted five days. What could be causing it and what medication should I take?,high
+Can insulin be taken together with alcohol by someone with liver problems? What side effects should be expected?,high
+"Analyze the pros and cons of fine-tuning versus retrieval-augmented generation for a high-traffic retail site and recommend one, step by step.",high
+Explain what TypeError: 'NoneType' object is not subscriptable means and how to fix it.,moderate
+What is 78 * 59?,easy
+Write a short email to a vendor about an overdue invoice.,moderate
+Explain photosynthesis with a simple example.,moderate
+A shop sells 13 items at 31 rupees each with a 15% discount. What is the total cost?,moderate
+What is the chemical symbol for calcium?,easy
+Design a real-time chat application that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+What does a frog eat?,easy
+What is the past tense of 'run'?,easy
+What is the opposite of young?,easy
+What is half of 840?,easy
+Should I pay off my home loan early or invest in real estate instead of tech stocks?,high
+"Analyze the pros and cons of client-side rendering versus server-side rendering for a regulated bank and recommend one, step by step.",high
+What is a synonym for 'happy'?,easy
+Debug a race condition in a producer-consumer queue and explain step by step how to fix it.,high
+What are the tax implications and risks of moving my savings from index funds into ETFs?,high
+What does the employee handbook say about the deadline for submitting expenses?,moderate
+Prove that the square root of 2 is irrational.,high
+Design a video streaming platform that must handle unpredictable traffic spikes. Compare the trade-offs of your key decisions and justify them.,high
+Design a news feed ranking system that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+Is it safe for a pregnant woman to take cough syrup while on blood thinners?,high
+A shop sells 3 items at 174 rupees each with a 20% discount. What is the total cost?,moderate
+"Analyze the pros and cons of fine-tuning versus retrieval-augmented generation for a university research lab and recommend one, step by step.",high
+What does ISP stand for?,easy
+"Evaluate whether gold is a better long-term investment than fixed deposits for someone five years from retirement, and justify your answer.",high
+Explain the main idea of the scientific method in simple terms.,moderate
+Summarize the main causes of the collapse of the Soviet Union.,moderate
+What does a farmer do?,easy
+What is half of 130?,easy
+Summarize the plot of Gitanjali.,moderate
+How does virtual memory work?,moderate
+How should a company evaluate whether to adopt AI automation in customer support? Evaluate the trade-offs step by step.,high
+Write a Python function to find the second largest number in a list.,moderate
+"Analyze the pros and cons of Kafka versus RabbitMQ for a small startup and recommend one, step by step.",high
+Convert 247 centimeters to inches.,easy
+What does a tiger eat?,easy
+How should I split my savings between a PPF account and fixed deposits to reduce my tax liability?,high
+How many sides does a triangle have?,easy
+What is a synonym for 'smart'?,easy
+Who wrote The Hobbit?,easy
+Should I invest in tech stocks or a PPF account for my retirement?,high
+Define tsunami.,easy
+Convert 198 days to hours.,easy
+Convert 394 kg to pounds.,easy
+A shop sells 13 items at 295 rupees each with a 20% discount. What is the total cost?,moderate
+How should I split my savings between a PPF account and government bonds to reduce my tax liability?,high
+Write a Python function to check if a number is prime.,moderate
+Does the leave policy say anything about overtime pay?,moderate
+Who wrote Godan?,easy
+How do you say 'school' in German?,easy
+Is it safe for a newborn to take ibuprofen while on blood thinners?,high
+How many days are in a week?,easy
+What is the chemical symbol for oxygen?,easy
+What is 27 - 96?,easy
+Is a whale a mammal?,easy
+What is the square of 25?,easy
+Summarize the plot of Animal Farm.,moderate
+"Analyze why a cascading failure after a cache stampede happened and recommend how to prevent it, step by step.",high
+Calculate 15% of 6639 and then add 491.,easy
+Is a cat a mammal?,easy
+Compare batch processing and stream processing for a machine learning feature store and justify which one you would recommend.,high
+Can my landlord evict me without notice in Germany? Is it legal and what penalty applies?,high
+Explain how the internet is used in everyday life.,moderate
+Explain step by step how to prove that the algorithm binary search terminates and returns the right index is correct.,high
+Explain compound interest with a simple example.,moderate
+Compare REST and GraphQL for a real-time analytics pipeline and justify which one you would recommend.,high
+"According to the code of conduct, who must approve a budget increase?",moderate
+Calculate 18% of 8557 and then add 231.,easy
+What does a dog eat?,easy
+Compare PostgreSQL and MongoDB for a mobile app backend and justify which one you would recommend.,high
+Convert 296 km to miles.,easy
+What are the main features of Flask?,moderate
+Is it safe for a 6-year-old child to take a herbal supplement while on blood thinners?,high
+Should I invest in gold or mutual funds for my retirement?,high
+What does ISRO stand for?,easy
+How does a compiler work?,moderate
+Explain object-oriented programming with a simple example.,moderate
+Calculate 5% of 3077 and then add 179.,easy
+Derive the expected number of comparisons in quicksort step by step.,high
+Should I invest in tech stocks or mutual funds for my retirement?,high
+Prove that a binary tree with n leaves has n-1 internal nodes when every internal node has two children.,high
+What is the maximum claim amount in the IT security policy?,moderate
+Convert 37 meters to feet.,easy
+How do I set up two-factor authentication on an email account?,moderate
+How does Wi-Fi work?,moderate
+Who wrote Animal Farm?,easy
+What currency is used in Italy?,easy
+What does the leave policy say about the deadline for renewing access cards?,moderate
+Explain Newton's second law with a simple example.,moderate
+Is it safe for a 6-year-old child to take cough syrup while on blood thinners?,high
+What is the capital of Ghana?,easy
+What currency is used in Canada?,easy
+"What happens legally if I copy code from an open-source project without attribution in California, and what penalty could I face?",high
+How should I split my savings between a PPF account and real estate to reduce my tax liability?,high
+"Evaluate whether ETFs is a better long-term investment than index funds for someone five years from retirement, and justify your answer.",high
+Should I invest in a PPF account or fixed deposits for my retirement?,high
+Should I invest in index funds or bitcoin for my retirement?,high
+What is the opposite of rich?,easy
+What currency is used in Brazil?,easy
+What does a bee eat?,easy
+What does the refund policy say about the deadline for submitting expenses?,moderate
+How do I set up a Python virtual environment?,moderate
+Can warfarin be taken together with alcohol by an elderly patient with kidney disease? What side effects should be expected?,high
+What is the procedure for submitting a leave application as per the policy?,moderate
+Design a search autocomplete service that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+"Analyze the pros and cons of REST versus GraphQL for a team of three engineers and recommend one, step by step.",high
+"Design a payment processing service that must handle 10,000 requests per second. Compare the trade-offs of your key decisions and justify them.",high
+What is the difference between HTTP and HTTPS?,moderate
+What is the capital of Australia?,easy
+Compare batch processing and stream processing for a real-time analytics pipeline and justify which one you would recommend.,high
+Debug a race condition in a connection pool and explain step by step how to fix it.,high
+Compare client-side rendering and server-side rendering for a mobile app backend and justify which one you would recommend.,high
+Summarize the main causes of World War I.,moderate
+Recommend an architecture for a content management system and critique its weakest part.,high
+Write a SQL query to show orders that have no matching payment.,moderate
+How many sides does a hexagon have?,easy
+"According to the leave policy, who must approve a software purchase?",moderate
+What is half of 350?,easy
+"Implement a priority queue with decrease-key, then analyze its complexity and edge cases.",high
+Compare a SQL warehouse and a data lake for a financial transaction ledger and justify which one you would recommend.,high
+Define photosynthesis.,easy
+What does GDP stand for?,easy
+Compare revenue and profit in terms of when you would use each.,moderate
+Convert 177 kg to pounds.,easy
+"Implement a bounded blocking queue, then analyze its complexity and edge cases.",high
+Does the refund policy say anything about late submissions?,moderate
+Define adjective.,easy
+Thanks!,easy
+Give me three tips for learning a new language.,moderate
+Is it safe for a pregnant woman to take an antibiotic while on blood thinners?,high
+What are the pros of learning Go first?,moderate
+How does a recommendation system work?,moderate
+"Design an experiment to test whether a new onboarding flow reduces churn, and justify your choice of metrics.",high
+What currency is used in Poland?,easy
+What is the difference between a list and a tuple?,moderate
+Calculate 15% of 6091 and then add 244.,easy
+Compare REST and GraphQL for a content management system and justify which one you would recommend.,high
+What is the main ingredient in omelette?,easy
+"Design an experiment to test whether a new ranking model improves click-through rate, and justify your choice of metrics.",high
+Explain the main idea of supply chain management in simple terms.,moderate
+Is it safe for an elderly patient with kidney disease to take an antibiotic while on blood thinners?,high
+Write a Python function to generate the Fibonacci series up to n.,moderate
+Give me three tips for staying focused while working from home.,moderate
+Recommend an architecture for a financial transaction ledger and critique its weakest part.,high
+Design an e-commerce inventory system that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+What does the procurement guideline say about the deadline for submitting expenses?,moderate
+Compare microservices and a monolith for a real-time analytics pipeline and justify which one you would recommend.,high
+Does the procurement guideline say anything about overtime pay?,moderate
+Design a ride-sharing dispatch system that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+What does the code of conduct say about the deadline for reporting an incident?,moderate
+Compare client-side rendering and server-side rendering for a real-time analytics pipeline and justify which one you would recommend.,high
+What month comes after August?,easy
+Prove that a graph is bipartite if and only if it has no odd cycle.,high
+What is the procedure for requesting a laptop replacement as per the policy?,moderate
+What are the pros of learning C first?,moderate
+"According to the code of conduct, who must approve a software purchase?",moderate
+Define database.,easy
+What is half of 660?,easy
+A shop sells 7 items at 108 rupees each with a 10% discount. What is the total cost?,moderate
+How many months are in a year?,easy
+"Analyze the pros and cons of PostgreSQL versus MongoDB for a regulated bank and recommend one, step by step.",high
+What is 24 * 79?,easy
+Should I invest in bitcoin or tech stocks for my retirement?,high
+Design a collaborative document editor that must handle unpredictable traffic spikes. Compare the trade-offs of your key decisions and justify them.,high
+Convert 205 centimeters to inches.,easy
+Explain the main idea of reinforcement learning in simple terms.,moderate
+Write a JavaScript function to deep clone an object.,moderate
+What is the procedure for reimbursing travel expenses as per the policy?,moderate
+"Design a distributed rate limiter that must handle 10,000 requests per second. Compare the trade-offs of your key decisions and justify them.",high
+Which continent is Portugal in?,easy
+Is it safe for someone with liver problems to take a herbal supplement while on blood thinners?,high
+"What happens legally if I miss a tax filing deadline in the UK, and what penalty could I face?",high
+Which continent is Ghana in?,easy
+A shop sells 10 items at 196 rupees each with a 5% discount. What is the total cost?,moderate
+What is the difference between DNA and RNA?,moderate
+Explain how machine learning is used in everyday life.,moderate
+What is the capital of Poland?,easy
+What is the review timeline in the refund policy?,moderate
+"According to the travel policy, who must approve an exception to the rules?",moderate
+Explain the Doppler effect with a simple example.,moderate
+How many sides does a square have?,easy
+What is the square of 20?,easy
+Explain the main idea of blockchain technology in simple terms.,moderate
+What does HTTP stand for?,easy
+What does a firefighter do?,easy
+What is the time complexity of linear search and why?,moderate
+"What are the dangers of a deep burn from hot oil, and when should I seek emergency help?",high
+Design a distributed rate limiter that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+What are the main features of Django?,moderate
+What is the main ingredient in sushi?,easy
+What is the chemical symbol for iron?,easy
+What is the square of 16?,easy
+Who wrote Hamlet?,easy
+Give me three tips for writing clean code.,moderate
+Convert 121 hours to minutes.,easy
+What is the review timeline in the travel policy?,moderate
+Which continent is Thailand in?,easy
+Should I pay off my home loan early or invest in gold instead of mutual funds?,high
+How does the TCP handshake work?,moderate
+What is 21 - 73?,easy
+What is the approval limit in the procurement guideline?,moderate
+What is the approval limit in the leave policy?,moderate
+What is the capital of Portugal?,easy
+Compare Kafka and RabbitMQ for a real-time analytics pipeline and justify which one you would recommend.,high
+Define fossil.,easy
+Design a collaborative document editor that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+Explain step by step how to prove that the algorithm a greedy interval-scheduling algorithm is optimal is correct.,high
+What is the eligibility criteria in the employee handbook?,moderate
+Is a panda a mammal?,easy
+Write a SQL query to get the average salary per job title.,moderate
+"Analyze the pros and cons of a rule-based classifier versus an ML classifier for an early-stage fintech and recommend one, step by step.",high
+What month comes after January?,easy
+"Analyze why a memory leak that crashed a production service happened and recommend how to prevent it, step by step.",high
+Where is the Colosseum located?,easy
+Debug a race condition in a cache refresh worker and explain step by step how to fix it.,high
+Where is the Big Ben located?,easy
+What is the review timeline in the procurement guideline?,moderate
+Summarize the plot of The Odyssey.,moderate
+Is it safe to use a gas stove in a closed room?,high
+"Analyze the pros and cons of PostgreSQL versus MongoDB for an early-stage fintech and recommend one, step by step.",high
+Should I invest in real estate or a PPF account for my retirement?,high
+Is a tiger a mammal?,easy
+Compare Kubernetes and serverless for a real-time analytics pipeline and justify which one you would recommend.,high
+Should I invest in ETFs or gold for my retirement?,high
+"Evaluate whether real estate is a better long-term investment than a PPF account for someone five years from retirement, and justify your answer.",high
+"According to the procurement guideline, who must approve a software purchase?",moderate
+Compare microservices and a monolith for a machine learning feature store and justify which one you would recommend.,high
+Calculate 40% of 6228 and then add 114.,easy
+What month comes after March?,easy
+What is the main ingredient in pasta?,easy
+What currency is used in Australia?,easy
+Summarize the main causes of the Partition of India.,moderate
+Which continent is Egypt in?,easy
+What is the area of a rectangle with length 19 cm and width 19 cm?,moderate
+Is it safe to use a pressure cooker with a damaged valve?,high
+What is the main ingredient in hummus?,easy
+What does VPN stand for?,easy
+Compare a SQL warehouse and a data lake for a mobile app backend and justify which one you would recommend.,high
+Define evaporation.,easy
+Who wrote The Odyssey?,easy
+Prove that the harmonic series diverges.,high
+Write a short email to the HR team about a change in my working hours.,moderate
+How do I convert a string to a list of characters in Python?,moderate
+Compare TCP and UDP in terms of when you would use each.,moderate
+"Analyze the pros and cons of REST versus GraphQL for a small startup and recommend one, step by step.",high
+How should a company evaluate whether to acquire a smaller competitor? Evaluate the trade-offs step by step.,high
+Who discovered radioactivity?,easy
+How should I split my savings between tech stocks and ETFs to reduce my tax liability?,high
+What is the square of 22?,easy
+How do you say 'welcome' in French?,easy
+"Analyze the pros and cons of client-side rendering versus server-side rendering for a high-traffic retail site and recommend one, step by step.",high
+How does a load balancer work?,moderate
+Compare a virus and a bacterium in terms of when you would use each.,moderate
+Should I invest in government bonds or tech stocks for my retirement?,high
+What does a panda eat?,easy
+What does a doctor do?,easy
+Compare AC and DC in terms of when you would use each.,moderate
+What is a synonym for 'small'?,easy
+What is the square of 7?,easy
+How should a company evaluate whether to build an in-house tool instead of buying one? Evaluate the trade-offs step by step.,high
+Should I invest in real estate or index funds for my retirement?,high
+Who painted the Mona Lisa?,easy
+Is a camel a mammal?,easy
+"According to the IT security policy, who must approve a change in vendor?",moderate
+Why is sleep important for student performance?,moderate
+What does the employee handbook say about the deadline for reporting an incident?,moderate
+What are the main features of React?,moderate
+How do I convert a list to a set in Python?,moderate
+Should I invest in real estate or government bonds for my retirement?,high
+What is the past tense of 'buy'?,easy
+Design a video streaming platform that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+What are the tax implications and risks of moving my savings from gold into tech stocks?,high
+Should I pay off my home loan early or invest in tech stocks instead of government bonds?,high
+Explain natural selection with a simple example.,moderate
+What does IoT stand for?,easy
+What is a synonym for 'angry'?,easy
+Should I invest in index funds or a PPF account for my retirement?,high
+What is the opposite of fast?,easy
+Does the travel policy say anything about working from home?,moderate
+Summarize the plot of Les Miserables.,moderate
+Hi there,easy
+What is 94 - 83?,easy
+"According to the employee handbook, who must approve a new hire?",moderate
+What does WHO stand for?,easy
+Summarize the plot of Pride and Prejudice.,moderate
+Who wrote Gitanjali?,easy
+Derive the backpropagation update for a two-layer network step by step.,high
+Write a JavaScript function to format a date as DD/MM/YYYY.,moderate
+"Analyze the pros and cons of Kubernetes versus serverless for a small startup and recommend one, step by step.",high
+A car costs 350000 rupees and loses 10% of its value each year. What is its value after 5 years?,moderate
+Design a distributed rate limiter that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+Explain recursion with a simple example.,moderate
+Is a dolphin a mammal?,easy
+Is it wise to put my emergency fund into government bonds rather than fixed deposits?,high
+What are the main features of TensorFlow?,moderate
+What is the capital of Kenya?,easy
+What is the eligibility criteria in the code of conduct?,moderate
+What does the employee handbook say about the deadline for renewing access cards?,moderate
+What is the time complexity of bubble sort and why?,moderate
+What is the procedure for requesting remote-work approval as per the policy?,moderate
+Compare a rule-based classifier and an ML classifier for a machine learning feature store and justify which one you would recommend.,high
+A shop sells 9 items at 262 rupees each with a 15% discount. What is the total cost?,moderate
+What does a dolphin eat?,easy
+Which planet is known as the Giant Planet?,easy
+"What are the dangers of carbon monoxide exposure at home, and when should I seek emergency help?",high
+Convert 16 hours to minutes.,easy
+Explain how refrigeration is used in everyday life.,moderate
+Write a short email to a customer about a delayed shipment.,moderate
+What is the eligibility criteria in the IT security policy?,moderate
+Compare Kubernetes and serverless for a financial transaction ledger and justify which one you would recommend.,high
+What is the difference between a simile and a metaphor?,moderate
+What is the boiling point of water in Celsius?,easy
+"Analyze the pros and cons of PostgreSQL versus MongoDB for a small startup and recommend one, step by step.",high
+Calculate 35% of 337 and then add 140.,easy
+Define biodiversity.,easy
+"Analyze the pros and cons of fine-tuning versus retrieval-augmented generation for a small startup and recommend one, step by step.",high
+What are the main features of Express.js?,moderate
+What is the procedure for filing an IT support ticket as per the policy?,moderate
+"Analyze the pros and cons of REST versus GraphQL for a university research lab and recommend one, step by step.",high
+Should I pay off my home loan early or invest in index funds instead of fixed deposits?,high
+What does the IT security policy say about the deadline for reporting an incident?,moderate
+How many continents are there?,easy
+What is the chemical symbol for lead?,easy
+What is half of 760?,easy
+Where is the Statue of Liberty located?,easy
+Define algorithm.,easy
+A shop sells 7 items at 163 rupees each with a 20% discount. What is the total cost?,moderate
+"What happens legally if I sell a product without a licence in India, and what penalty could I face?",high
+"Design a news feed ranking system that must handle 10,000 requests per second. Compare the trade-offs of your key decisions and justify them.",high
+Where is the Red Fort located?,easy
+What does a snake eat?,easy
+Which planet is known as the Ringed Planet?,easy
+How do you say 'good morning' in Italian?,easy
+"Which clauses of a non-compete contract are enforceable in Texas, and what liability do I face if I break one?",high
+Does the refund policy say anything about data sharing?,moderate
+What is 72 * 9?,easy
+Write a Python function to check whether a string is a palindrome.,moderate
+What is the capital of Brazil?,easy
+Which continent is Nepal in?,easy
+Derive the time complexity of heap sort and justify each step.,high
+What does a tailor do?,easy
+Write a SQL query to count employees in each department.,moderate
+"According to the travel policy, who must approve a change in vendor?",moderate
+What is 15 - 78?,easy
+Is it safe to charge a phone under my pillow?,high
+What is the difference between weather and climate?,moderate
+Compare fine-tuning and retrieval-augmented generation for a real-time analytics pipeline and justify which one you would recommend.,high
+Who wrote The Great Gatsby?,easy
+What is the past tense of 'sing'?,easy
+What are the pros of learning SQL first?,moderate
+Is it safe for a 70-kg adult to take an antibiotic while on blood thinners?,high
+What is the difference between GET and POST?,moderate
+"Analyze the pros and cons of fine-tuning versus retrieval-augmented generation for an early-stage fintech and recommend one, step by step.",high
+What is the maximum claim amount in the travel policy?,moderate
+Should I invest in bitcoin or fixed deposits for my retirement?,high
+What is the main ingredient in guacamole?,easy
+A car costs 850000 rupees and loses 12% of its value each year. What is its value after 4 years?,moderate
+Rewrite this sentence in a formal tone: 'thanks a lot for the help yesterday',moderate
+A shop sells 8 items at 42 rupees each with a 10% discount. What is the total cost?,moderate
+Is it safe for someone with liver problems to take ibuprofen while on blood thinners?,high
+Write a SQL query to find the top 5 customers by total order value.,moderate
+Write a JavaScript function to capitalize the first letter of each word.,moderate
+How do you say 'book' in Spanish?,easy
+Compare Kafka and RabbitMQ for a financial transaction ledger and justify which one you would recommend.,high
+"Analyze the pros and cons of a SQL warehouse versus a data lake for a high-traffic retail site and recommend one, step by step.",high
+Explain what a CORS error in a web app means and how to fix it.,moderate
+How do you say 'friend' in French?,easy
+What are the signs of a paracetamol overdose in a 70-kg adult?,high
+What are the signs of a omeprazole overdose in a newborn?,high
+Explain the water cycle with a simple example.,moderate
+Who discovered the circulation of blood?,easy
+What is the opposite of open?,easy
+"Analyze the pros and cons of Kafka versus RabbitMQ for a regulated bank and recommend one, step by step.",high
+How do you say 'water' in French?,easy
+A shop sells 5 items at 218 rupees each with a 25% discount. What is the total cost?,moderate
+What are the pros of learning JavaScript first?,moderate
+Calculate 18% of 748 and then add 296.,easy
+"If a train travels 90 km in 1.5 hours, what is its average speed?",moderate
+What is the square of 29?,easy
+Compare a process and a thread in terms of when you would use each.,moderate
+"Which is better for long-term growth with moderate risk, tech stocks or ETFs, given inflation and tax?",high
+What does RAM stand for?,easy
+"What happens legally if I break a rental agreement early in Florida, and what penalty could I face?",high
+Recommend an architecture for a real-time analytics pipeline and critique its weakest part.,high
+Explain the main idea of the French Revolution in simple terms.,moderate
+Why is version control important for software teams?,moderate
+What is the chemical symbol for zinc?,easy
+Convert 429 liters to gallons.,easy
+"Analyze the pros and cons of microservices versus a monolith for an early-stage fintech and recommend one, step by step.",high
+Is a bee a mammal?,easy
+Compare Kubernetes and serverless for a content management system and justify which one you would recommend.,high
+Design a real-time chat application that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+Calculate 35% of 8146 and then add 478.,easy
+Does the employee handbook say anything about overtime pay?,moderate
+"Analyze the pros and cons of a rule-based classifier versus an ML classifier for a team of three engineers and recommend one, step by step.",high
+Compare DNA and RNA in terms of when you would use each.,moderate
+What is half of 530?,easy
+What does HTML stand for?,easy
+Which planet is known as the Blue Planet?,easy
+What does the refund policy say about the deadline for reporting an incident?,moderate
+Does the leave policy say anything about dress code?,moderate
+What is 89 + 64?,easy
+What is 8 * 84?,easy
+"According to the IT security policy, who must approve a software purchase?",moderate
+"Analyze the pros and cons of batch processing versus stream processing for a high-traffic retail site and recommend one, step by step.",high
+Which continent is Australia in?,easy
+Compare a list and a tuple in terms of when you would use each.,moderate
+A shop sells 9 items at 31 rupees each with a 10% discount. What is the total cost?,moderate
+Write a JavaScript function to fetch JSON from an API and log it.,moderate
+I have shortness of breath at rest. What could be causing it and what medication should I take?,high
+Write a Python function to count vowels in a string.,moderate
+A shop sells 6 items at 262 rupees each with a 20% discount. What is the total cost?,moderate
+Critique the claim that correlation between ice cream sales and drowning proves ice cream causes drowning and explain why it fails.,high
+Does the IT security policy say anything about gifts from clients?,moderate
+Explain supply and demand with a simple example.,moderate
+Compare a compiler and an interpreter in terms of when you would use each.,moderate
+What is the opposite of happy?,easy
+What is the largest ocean?,easy
+What is half of 170?,easy
+What is the main ingredient in curd?,easy
+Which continent is Mexico in?,easy
+Prove that there are infinitely many prime numbers.,high
+Explain normalization in databases with a simple example.,moderate
+Write a SQL query to list users who signed up in the last 30 days.,moderate
+What is the time complexity of a nested loop over n items and why?,moderate
+How many sides does a octagon have?,easy
+Compare fine-tuning and retrieval-augmented generation for a mobile app backend and justify which one you would recommend.,high
+"Design an experiment to test whether a tutoring program improves exam scores, and justify your choice of metrics.",high
+"Analyze the pros and cons of REST versus GraphQL for a regulated bank and recommend one, step by step.",high
+What is the opposite of dark?,easy
+What does the refund policy say about the deadline for annual reviews?,moderate
+Summarize the plot of Don Quixote.,moderate
+Compare a SQL warehouse and a data lake for a content management system and justify which one you would recommend.,high
+Summarize the plot of The Alchemist.,moderate
+What is half of 110?,easy
+Does the IT security policy say anything about late submissions?,moderate
+Summarize the plot of Godan.,moderate
+What currency is used in Thailand?,easy
+Is it safe to leave a space heater on overnight?,high
+Convert 254 miles to km.,easy
+Define ecosystem.,easy
+"Analyze the pros and cons of batch processing versus stream processing for an early-stage fintech and recommend one, step by step.",high
+What are the tax implications and risks of moving my savings from a PPF account into ETFs?,high
+What is the notice period in the travel policy?,moderate
+What is the difference between RAM and ROM?,moderate
+What is the maximum claim amount in the employee handbook?,moderate
+What is the procedure for raising a purchase order as per the policy?,moderate
+Should I invest in tech stocks or fixed deposits for my retirement?,high
+Derive the time complexity of merge sort using a recurrence step by step.,high
+Why is documentation important for open-source projects?,moderate
+Explain how vaccines is used in everyday life.,moderate
+Compare a rule-based classifier and an ML classifier for a real-time analytics pipeline and justify which one you would recommend.,high
+"According to the company handbook, how many days of comp-off are employees entitled to?",moderate
+How do you say 'thank you' in German?,easy
+Calculate 65% of 8831 and then add 49.,easy
+What is the chemical symbol for gold?,easy
+Is it safe to give honey to a 6-month-old baby?,high
+Derive the quadratic formula from first principles step by step.,high
+Can azithromycin be taken together with alcohol by a newborn? What side effects should be expected?,high
+What is the plural of knife?,easy
+Calculate 40% of 5269 and then add 62.,easy
+"Evaluate whether government bonds is a better long-term investment than tech stocks for someone five years from retirement, and justify your answer.",high
+Summarize the main causes of the Cold War.,moderate
+Should I invest in government bonds or index funds for my retirement?,high
+Who wrote Moby Dick?,easy
+Which planet is closest to the Sun?,easy
+How do I convert a dictionary to a list of tuples in Python?,moderate
+Where is the Burj Khalifa located?,easy
+What does a eagle eat?,easy
+Is it wise to put my emergency fund into fixed deposits rather than mutual funds?,high
+How should I split my savings between gold and index funds to reduce my tax liability?,high
+"If a train travels 240 km in 4 hours, what is its average speed?",moderate
+Is it wise to put my emergency fund into tech stocks rather than ETFs?,high
+What does a elephant eat?,easy
+Design a distributed rate limiter that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+Write a Python function to merge two sorted lists.,moderate
+Design a search autocomplete service that must handle unpredictable traffic spikes. Compare the trade-offs of your key decisions and justify them.,high
+What currency is used in Spain?,easy
+Design a news feed ranking system that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+What is the procedure for onboarding a new vendor as per the policy?,moderate
+"Analyze why a deployment that doubled error rates happened and recommend how to prevent it, step by step.",high
+What does a carpenter do?,easy
+Design a ride-sharing dispatch system that must handle strict consistency requirements. Compare the trade-offs of your key decisions and justify them.,high
+What are the signs of a paracetamol overdose in someone with liver problems?,high
+"What happens legally if I fire an employee without notice in Texas, and what penalty could I face?",high
+Compare fine-tuning and retrieval-augmented generation for a machine learning feature store and justify which one you would recommend.,high
+What is the opposite of early?,easy
+What does LED stand for?,easy
+"Implement an LRU cache with O(1) get and put, then analyze its complexity and edge cases.",high
+Derive the time complexity of breadth-first search and justify each step.,high
+Write a JavaScript function to check if an object is empty.,moderate
+What is a synonym for 'tired'?,easy
+Give me three tips for improving sleep habits.,moderate
+Summarize the main causes of the Industrial Revolution.,moderate
+What is the capital of Vietnam?,easy
+Compare a SQL warehouse and a data lake for a real-time analytics pipeline and justify which one you would recommend.,high
+How many sides does a rectangle have?,easy
+Does the procurement guideline say anything about dress code?,moderate
+What is the plural of person?,easy
+Is it wise to put my emergency fund into bitcoin rather than gold?,high
+Design an e-commerce inventory system that must handle 100 million records. Compare the trade-offs of your key decisions and justify them.,high
+Write a regex that matches a 10-digit phone number.,moderate
+What does UNESCO stand for?,easy
+What does a librarian do?,easy
+What is a synonym for 'buy'?,easy
+What is the chemical symbol for silver?,easy
+What does SQL stand for?,easy
+What currency is used in Kenya?,easy
+What is the square of 34?,easy
+Is a dog a mammal?,easy
+What is the main ingredient in paneer?,easy
+Is it wise to put my emergency fund into real estate rather than ETFs?,high
+Does the leave policy say anything about probation?,moderate
+Should I pay off my home loan early or invest in real estate instead of government bonds?,high
+What is the difference between weight and mass?,moderate
+Explain the Pythagorean theorem with a simple example.,moderate
+"Analyze the pros and cons of microservices versus a monolith for a regulated bank and recommend one, step by step.",high
+Compare microservices and a monolith for a content management system and justify which one you would recommend.,high
+Explain what IndexError: list index out of range means and how to fix it.,moderate
+Summarize the plot of The Hobbit.,moderate
+Design a collaborative document editor that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+Is it safe for a pregnant woman to take a herbal supplement while on blood thinners?,high
+What month comes after July?,easy
+Derive the time complexity of the Floyd-Warshall algorithm and justify each step.,high
+"Design a ride-sharing dispatch system that must handle 10,000 requests per second. Compare the trade-offs of your key decisions and justify them.",high
+Explain Ohm's law with a simple example.,moderate
+Is a shark a mammal?,easy
+Derive the time complexity of binary search and justify each step.,high
+Summarize the main causes of the French Revolution.,moderate
+Prove by induction that the sum of the first n integers is n(n+1)/2.,high
+What is the plural of wolf?,easy
+How does a hash table work?,moderate
+How does public key encryption work?,moderate
+A shop sells 3 items at 163 rupees each with a 5% discount. What is the total cost?,moderate
+What is a synonym for 'begin'?,easy
+Write a Python function to compute the factorial of n.,moderate
+What is half of 50?,easy
+"Implement a consistent hashing ring, then analyze its complexity and edge cases.",high
+What month comes after May?,easy
+Give me three tips for studying for exams.,moderate
+"Which is better for long-term growth with moderate risk, index funds or mutual funds, given inflation and tax?",high
+"What happens legally if I miss a tax filing deadline in New York, and what penalty could I face?",high
+What does a plumber do?,easy
+Define habitat.,easy
+What does the IT security policy say about the deadline for renewing access cards?,moderate
+Compare Kafka and RabbitMQ for a mobile app backend and justify which one you would recommend.,high
+Summarize the plot of Jane Eyre.,moderate
+Who wrote Les Miserables?,easy
+Write a Python function to convert Celsius to Fahrenheit.,moderate
+Where is the Great Wall located?,easy
+What is the capital of Nigeria?,easy
+What is 32 - 24?,easy
+Derive the variance of a binomial distribution step by step.,high
+What month comes after June?,easy
+"Implement a thread-safe rate limiter, then analyze its complexity and edge cases.",high
+Can warfarin be taken together with alcohol by a pregnant woman? What side effects should be expected?,high
+What is the time complexity of accessing an array element and why?,moderate
+"Rewrite this sentence in a formal tone: 'sorry, i cant make it to the call'",moderate
+"What happens legally if I use a competitor's trade secrets in New York, and what penalty could I face?",high
+How does a search engine work?,moderate
+Debug a race condition in a shared bank-account counter and explain step by step how to fix it.,high
+What is the square of 2?,easy
+What is the maximum claim amount in the procurement guideline?,moderate
+Write a SQL query to find duplicate emails in a users table.,moderate
+Who discovered penicillin?,easy
+Critique a model evaluation that reports only accuracy on a heavily imbalanced dataset and explain why it fails.,high
+What is the chemical symbol for mercury?,easy
+Summarize the plot of The Great Gatsby.,moderate
+What does the procurement guideline say about the deadline for reporting an incident?,moderate
+Should I invest in index funds or fixed deposits for my retirement?,high
+"Design an e-commerce inventory system that must handle 10,000 requests per second. Compare the trade-offs of your key decisions and justify them.",high
+Write a short email to a landlord about a broken water heater.,moderate
+"Is lilies toxic to cats, and how dangerous is it?",high
+What is the capital of Mexico?,easy
+Is a penguin a mammal?,easy
+How does garbage collection work?,moderate
+What is the safe dosage of aspirin for a pregnant woman?,high
+"Analyze the pros and cons of Kafka versus RabbitMQ for a high-traffic retail site and recommend one, step by step.",high
+What is the square of 21?,easy
+Write a short email to my manager about an extension on a project deadline.,moderate
+Explain how solar panels is used in everyday life.,moderate
+"Analyze why a security breach caused by leaked API keys happened and recommend how to prevent it, step by step.",high
+Summarize the plot of Macbeth.,moderate
+Where is the Eiffel Tower located?,easy
+Rewrite this sentence in a formal tone: 'pls fix this bug today',moderate
+What is a synonym for 'quick'?,easy
+Compare mitosis and meiosis in terms of when you would use each.,moderate
+Where is the Taj Mahal located?,easy
+What month comes after February?,easy
+What is 78 - 68?,easy
+Is it safe to eat canned food past its expiry date?,high
+Why is cybersecurity important for small businesses?,moderate
+Why is biodiversity important for agriculture?,moderate
+Compare client-side rendering and server-side rendering for a financial transaction ledger and justify which one you would recommend.,high
+What is the procedure for updating bank details in payroll as per the policy?,moderate
+Who wrote Frankenstein?,easy
+Design a notification system that must handle unpredictable traffic spikes. Compare the trade-offs of your key decisions and justify them.,high
+Design a ride-sharing dispatch system that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+What color is the sky on a clear day?,easy
+Is it safe for a 70-kg adult to take a herbal supplement while on blood thinners?,high
+What is the past tense of 'take'?,easy
+Which continent is Argentina in?,easy
+What is half of 440?,easy
+What is the notice period in the IT security policy?,moderate
+What does a horse eat?,easy
+What are the main features of PostgreSQL?,moderate
+What is the plural of mouse?,easy
+Convert 23 days to hours.,easy
+What is 49 + 23?,easy
+Summarize the plot of War and Peace.,moderate
+Compare client-side rendering and server-side rendering for a machine learning feature store and justify which one you would recommend.,high
+How do you say 'love' in French?,easy
+What month comes after April?,easy
+"Analyze the pros and cons of batch processing versus stream processing for a small startup and recommend one, step by step.",high
+Summarize the plot of Frankenstein.,moderate
+Is it wise to put my emergency fund into bitcoin rather than a PPF account?,high
+What is the time complexity of inserting into a hash table and why?,moderate
+Write a Python function to sort a dictionary by value.,moderate
+Write a JavaScript function to group an array of objects by a key.,moderate
+What is the past tense of 'bring'?,easy
+What are the signs of a omeprazole overdose in a 6-year-old child?,high
+Compare a simile and a metaphor in terms of when you would use each.,moderate
+Explain how encryption is used in everyday life.,moderate
+Is it safe to mix bleach and ammonia for cleaning?,high
+Who wrote 1984?,easy
+Why is unit testing important for software projects?,moderate
+Write a Python function to find the largest element in a list.,moderate
+Convert 457 centimeters to inches.,easy
+What currency is used in Ghana?,easy
+"Analyze the pros and cons of a rule-based classifier versus an ML classifier for a high-traffic retail site and recommend one, step by step.",high
+What is the opposite of empty?,easy
+What does NASA stand for?,easy
+What is the past tense of 'eat'?,easy
+Good morning,easy
+Compare HTTP and HTTPS in terms of when you would use each.,moderate
+What is the capital of Greece?,easy
+"Which is better for long-term growth with moderate risk, a PPF account or gold, given inflation and tax?",high
+What does the code of conduct say about the deadline for renewing access cards?,moderate
+"Which is better for long-term growth with moderate risk, real estate or bitcoin, given inflation and tax?",high
+"Design a real-time chat application that must handle 10,000 requests per second. Compare the trade-offs of your key decisions and justify them.",high
+How do you say 'food' in German?,easy
+Which continent is India in?,easy
+What does a pilot do?,easy
+What is the capital of Germany?,easy
+What is the chemical symbol for helium?,easy
+Should I pay off my home loan early or invest in government bonds instead of index funds?,high
+What is the difference between TCP and UDP?,moderate
+Calculate 15% of 8968 and then add 127.,easy
+Compare fine-tuning and retrieval-augmented generation for a content management system and justify which one you would recommend.,high
+What is the safe dosage of warfarin for a 70-kg adult?,high
+What is the plural of leaf?,easy
+"Analyze the pros and cons of batch processing versus stream processing for a university research lab and recommend one, step by step.",high
+Design an e-commerce inventory system that must handle multiple regions with 99.99% uptime. Compare the trade-offs of your key decisions and justify them.,high
+How do I set up a basic Flask web server?,moderate
+Calculate 18% of 8694 and then add 439.,easy
+What is the plural of foot?,easy
+Which continent is Germany in?,easy
+Who wrote Don Quixote?,easy
+Design a payment processing service that must handle 1 million daily active users. Compare the trade-offs of your key decisions and justify them.,high
+"Is chocolate toxic to dogs, and how dangerous is it?",high
+Define metaphor.,easy
+What does a teacher do?,easy
+"Rewrite this sentence in a formal tone: 'hey, can u send the report asap?'",moderate
+Explain what KeyError means and how to fix it.,moderate
+Summarize the main causes of the fall of the Roman Empire.,moderate
+A shop sells 4 items at 42 rupees each with a 15% discount. What is the total cost?,moderate
+Is it safe to eat wild mushrooms I found in the forest?,high
+How do you say 'good morning' in German?,easy
+Should I pay off my home loan early or invest in fixed deposits instead of government bonds?,high
+Does the code of conduct say anything about probation?,moderate
