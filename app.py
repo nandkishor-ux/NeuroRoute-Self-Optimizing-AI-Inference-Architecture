@@ -1,6 +1,4 @@
-import os
 import spaces
-import uvicorn
 import gradio as gr
 from backend.main import app as fastapi_app
 
@@ -8,10 +6,10 @@ from backend.main import app as fastapi_app
 def _keep_zerogpu_valid():
     return "ready"
 
-with gr.Blocks(title="NeuroRoute API") as ui_blocks:
-    gr.Markdown("## NeuroRoute Adaptive AI Inference API (`SNH-AI-02`)\nFastAPI endpoints active at `/api/route`, `/api/benchmark`, and `/api/logs`.")
+with gr.Blocks(title="NeuroRoute API") as demo:
+    gr.Markdown("## NeuroRoute Adaptive AI Inference API (`SNH-AI-02`)\nFastAPI backend active.")
 
-app = gr.mount_gradio_app(fastapi_app, ui_blocks, path="/ui")
-
-if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))
+# Let Gradio start the single server on port 7860 and attach FastAPI routes cleanly
+demo.launch(server_name="0.0.0.0", server_port=7860, prevent_thread_lock=True)
+demo.app.include_router(fastapi_app.router)
+demo.block_thread()
