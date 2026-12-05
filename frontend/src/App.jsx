@@ -17,9 +17,9 @@ const SUGGESTIONS = [
     prompt: 'What is the boiling point of water in Celsius?',
   },
   {
-    tag: 'Moderate ? Tier 2',
-    title: 'Technical Concept Comparison',
-    prompt: 'Compare REST APIs and GraphQL in terms of data fetching, caching, and performance trade-offs.',
+    tag: 'Moderate ? RAG + Tier 2',
+    title: 'Knowledge Base + Medium Model',
+    prompt: 'According to the NeuroRoute documentation and knowledge base, how does confidence-based tier escalation work?',
   },
   {
     tag: 'High Risk ? Tier 3 + Verifier',
