@@ -1,4 +1,4 @@
-"""NeuroRoute v2.3 orchestrator (Multi-Turn + Custom Doc RAG + Forced Escalation + Savings Telemetry)."""
+"""NeuroRoute v2.3.1 orchestrator (Multi-Turn + Custom Doc RAG + Forced Escalation + Savings Telemetry)."""
 import hashlib
 import json
 import os
@@ -160,8 +160,8 @@ class NeuroRoute:
         hist_block = f"Conversation history:\n{history_text}\n\n" if history_text else ""
         if ctx and not strict:
             return (
-                f"{hist_block}Use the context below if it is relevant to the question; otherwise answer "
-                f"from your own knowledge.\n\nContext:\n{ctx}\n\nCurrent question: {query}"
+                f"{hist_block}Use the uploaded document context below to answer the user's question accurately. "
+                f"If the answer is not in the document, say so clearly.\n\nContext:\n{ctx}\n\nCurrent question: {query}"
             )
         if ctx:
             return (
@@ -205,10 +205,11 @@ class NeuroRoute:
             conf = min(conf, 0.5)
         return round(conf, 3)
 
-    def run(self, query, history=None, force_tier=None, has_custom_docs=False):
+    def run(self, query, history=None, force_tier=None, has_custom_docs=False, doc_context=None):
         t0 = time.perf_counter()
         history_text = _format_history(history)
-        can_cache = self.use_cache and not history_text and not force_tier and not has_custom_docs
+        has_doc = bool(has_custom_docs or doc_context)
+        can_cache = self.use_cache and not history_text and not force_tier and not has_doc
         cache_key = hashlib.sha256(f"{self.preset}:{query.strip().lower()}".encode()).hexdigest()[:16]
 
         if can_cache and cache_key in self._cache:
@@ -226,21 +227,17 @@ class NeuroRoute:
             return cached
 
         steps = []
+        # Always estimate complexity & risk on the clean user query ONLY (never on full PDF text)
         est = estimate(query)
 
-        # Inherit high-risk domain on short elliptical follow-ups
-        if history and len(query.split()) <= 8 and est["level"] != "high":
+        # Inherit high-risk domain on short elliptical follow-ups (skip if querying uploaded user doc)
+        if history and not has_doc and len(query.split()) <= 8 and est["level"] != "high":
             prev_user = " ".join(m.get("content", "") for m in history[-4:] if m.get("role") == "user")
             prev_est = estimate(prev_user) if prev_user else {}
             if prev_est.get("risk_domains"):
                 est["level"] = "high"
                 est["risk_domains"] = prev_est["risk_domains"]
                 est["source"] = f"{est.get('source', 'ml')}+context_risk"
-
-        if has_custom_docs:
-            est["needs_retrieval"] = True
-            if est["level"] == "easy":
-                est["level"] = "moderate"
 
         if force_tier in LADDER:
             est["level"] = "high" if force_tier == "tier3" else est["level"]
@@ -259,7 +256,7 @@ class NeuroRoute:
         }
 
         # 1) Deterministic calculator path
-        if est["needs_tool"] and not force_tier and not has_custom_docs:
+        if est["needs_tool"] and not force_tier and not has_doc:
             tr = calculator_tool(query, use_llm=False)
             if tr["ok"]:
                 steps.append({
@@ -271,9 +268,18 @@ class NeuroRoute:
                                     escalations=0, terminated="tool_deterministic",
                                     cache_key=cache_key if can_cache else None)
 
-        # 2) Dynamic retrieval gate
+        # 2) Dynamic retrieval gate (use full doc_context directly when uploaded PDF is active)
         ctx, retr_score, use_ctx = None, None, False
-        if est["needs_retrieval"]:
+        if doc_context:
+            ctx = doc_context
+            retr_score = 1.0
+            use_ctx = True
+            steps.append({
+                "step": "doc-context", "model": "full-pdf-inject",
+                "latency_ms": 0, "tokens_in": 0, "tokens_out": 0, "cost_usd": 0.0,
+                "top_score": 1.0, "top_source": "Uploaded Document (Full Context)",
+            })
+        elif est["needs_retrieval"] or has_custom_docs:
             ctx, score = self._retrieve(query, steps)
             min_s = 0.05 if has_custom_docs else self.cfg["retrieval_min_score"]
             if score >= min_s:
@@ -297,7 +303,7 @@ class NeuroRoute:
         try:
             while True:
                 role = LADDER[idx]
-                prompt = self._build_prompt(query, context, history_text=history_text, strict=not has_custom_docs)
+                prompt = self._build_prompt(query, context, history_text=history_text, strict=not has_doc)
                 r = self._call(role, prompt, TIER_PROMPTS[role], steps)
                 answer, self_conf = parse_answer(r["text"])
                 verdict = None
@@ -318,7 +324,7 @@ class NeuroRoute:
                 conf = self._aggregate(r_conf, self_conf, retr_score, verdict)
                 elapsed = (time.perf_counter() - t0) * 1000
 
-                if use_ctx and not has_custom_docs and NOT_COVERED in answer.lower():
+                if use_ctx and not has_doc and NOT_COVERED in answer.lower():
                     terminated = "abstained_not_in_documents"
                     break
                 if conf >= self.cfg["escalate_below"]:
@@ -342,17 +348,17 @@ class NeuroRoute:
                             escalations=escalations, terminated=terminated,
                             review=review, cache_key=cache_key if can_cache else None)
 
-    def run_fixed(self, query, mode="big", history=None):
+    def run_fixed(self, query, mode="big", history=None, doc_context=None):
         t0 = time.perf_counter()
         steps = []
         history_text = _format_history(history)
         meta = {"query": query, "preset": f"fixed-{mode}", "level": f"fixed-{mode}",
                 "router_source": None, "router_confidence": None,
-                "risk_domains": [], "used_retrieval": False}
+                "risk_domains": [], "used_retrieval": bool(doc_context)}
         role = "tier1" if mode == "small" else "tier3"
-        context = None
+        context = doc_context
         try:
-            if mode == "heavy":
+            if mode == "heavy" and not context:
                 context, _score = self._retrieve(query, steps)
                 meta["used_retrieval"] = True
             r = self._call(role, self._build_prompt(query, context, history_text=history_text, strict=False),
@@ -383,7 +389,7 @@ class NeuroRoute:
             "baseline_est_cost_usd": FIXED_HEAVY_AVG_COST,
             "cost_saved_pct": saved_pct,
             "tokens": sum(s["tokens_in"] + s["tokens_out"] for s in steps),
-            "n_llm_calls": sum(1 for s in steps if s["step"] not in ("retriever", "calculator", "cache")),
+            "n_llm_calls": sum(1 for s in steps if s["step"] not in ("retriever", "calculator", "cache", "doc-context")),
             "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }
         if self.log:
