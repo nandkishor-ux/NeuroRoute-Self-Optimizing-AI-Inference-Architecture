@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import sys
@@ -19,7 +20,7 @@ from core.retriever import Retriever, extract_document_chunks
 app = FastAPI(
     title="NeuroRoute Adaptive AI Inference API",
     description="SNH-AI-02: Self-Optimizing AI Inference Architecture",
-    version="2.3.0",
+    version="2.3.1",
 )
 
 app.add_middleware(
@@ -29,6 +30,30 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# In-memory cache so follow-up turns in the same chat retain uploaded PDF text
+SESSION_DOCS: Dict[str, Dict[str, str]] = {}
+
+
+def _session_key_from_history(history: List[Dict[str, Any]]) -> str:
+    if not history:
+        return "default"
+    first_turn = history[0]
+    raw = f"{first_turn.get('role', '')}:{first_turn.get('content', '')[:120]}"
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _extract_full_document_text(chunks: List[Any], max_chars: int = 14000) -> str:
+    parts = []
+    for ch in chunks:
+        if isinstance(ch, dict):
+            txt = ch.get("text") or ch.get("content") or ""
+        else:
+            txt = getattr(ch, "text", None) or getattr(ch, "content", None) or str(ch)
+        txt = txt.strip()
+        if txt:
+            parts.append(txt)
+    return "\n\n".join(parts)[:max_chars]
 
 
 class RouteRequest(BaseModel):
@@ -43,7 +68,7 @@ class RouteRequest(BaseModel):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "NeuroRoute v2.3", "presets": list(PRESETS.keys())}
+    return {"status": "ok", "service": "NeuroRoute v2.3.1", "presets": list(PRESETS.keys())}
 
 
 @app.post("/api/route")
@@ -51,11 +76,27 @@ def route_query(req: RouteRequest):
     q = req.query.strip()
     if not q:
         raise HTTPException(status_code=400, detail="Query cannot be empty.")
-    nr = NeuroRoute(log=True, preset=req.preset, use_cache=req.use_cache)
-    adaptive = nr.run(q, history=req.history, force_tier=req.force_tier)
+
+    effective_query = q
+    has_doc = False
+
+    # Check if this conversation previously uploaded a PDF/document
+    skey = _session_key_from_history(req.history)
+    saved_doc = SESSION_DOCS.get(skey)
+    if saved_doc and saved_doc.get("text"):
+        has_doc = True
+        effective_query = (
+            f"Full extracted text from uploaded document ({saved_doc['filename']}):\n"
+            f"---\n{saved_doc['text']}\n---\n\n"
+            f"Answer the user's question accurately using the full document above.\n"
+            f"User question: {q}"
+        )
+
+    nr = NeuroRoute(log=True, preset=req.preset, use_cache=False if has_doc else req.use_cache)
+    adaptive = nr.run(effective_query, history=req.history, force_tier=req.force_tier, has_custom_docs=has_doc)
     out = {"adaptive": adaptive, "baseline": None}
     if req.compare_fixed:
-        out["baseline"] = nr.run_fixed(q, mode=req.fixed_mode, history=req.history)
+        out["baseline"] = nr.run_fixed(effective_query, mode=req.fixed_mode, history=req.history)
     return out
 
 
@@ -92,11 +133,25 @@ async def route_multimodal(
                 f"User question: {effective_query or 'Summarize and verify the key findings from this image.'}"
             )
         elif fname.endswith((".pdf", ".txt", ".md")) or ctype in ("application/pdf", "text/plain", "text/markdown"):
-            custom_chunks = extract_document_chunks(raw, filename=file.filename or "document.pdf")
+            doc_name = file.filename or "document.pdf"
+            custom_chunks = extract_document_chunks(raw, filename=doc_name)
             if not custom_chunks:
                 raise HTTPException(status_code=400, detail="Could not extract readable text from document.")
-            if not effective_query:
-                effective_query = f"Summarize the key points from {file.filename}."
+
+            full_doc_text = _extract_full_document_text(custom_chunks, max_chars=14000)
+            user_q = effective_query or f"Summarize the key points from {doc_name}."
+
+            # Persist document text for follow-up turns in this chat session
+            first_turn_preview = history[0] if history else {"role": "user", "content": user_q}
+            skey = _session_key_from_history([first_turn_preview])
+            SESSION_DOCS[skey] = {"filename": doc_name, "text": full_doc_text}
+
+            effective_query = (
+                f"Full extracted text from uploaded document ({doc_name}):\n"
+                f"---\n{full_doc_text}\n---\n\n"
+                f"Answer the user's question accurately using the complete document text above.\n"
+                f"User question: {user_q}"
+            )
         else:
             raise HTTPException(status_code=400, detail=f"Unsupported file type: {ctype or fname}")
 
