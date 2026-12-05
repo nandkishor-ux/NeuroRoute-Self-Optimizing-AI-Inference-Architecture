@@ -1,4 +1,4 @@
-"""NeuroRoute v2.3.1 orchestrator (Multi-Turn + Custom Doc RAG + Forced Escalation + Savings Telemetry)."""
+"""NeuroRoute v2.3.2 orchestrator (Multi-Turn + Smart Doc Depth Routing + Savings Telemetry)."""
 import hashlib
 import json
 import os
@@ -34,7 +34,7 @@ PRESETS = {
         "budget_ms": 25000,
         "max_tier": "tier3",
         "verify_high": True,
-        "max_tokens": {"tier1": 500, "tier2": 1000, "tier3": 1800, "verifier": 400},
+        "max_tokens": {"tier1": 500, "tier2": 1200, "tier3": 1800, "verifier": 400},
     },
     "strict": {
         "escalate_below": 0.85,
@@ -42,7 +42,7 @@ PRESETS = {
         "budget_ms": 40000,
         "max_tier": "tier3",
         "verify_high": True,
-        "max_tokens": {"tier1": 600, "tier2": 1200, "tier3": 2200, "verifier": 500},
+        "max_tokens": {"tier1": 600, "tier2": 1400, "tier3": 2200, "verifier": 500},
     },
 }
 
@@ -58,7 +58,8 @@ TIER_PROMPTS = {
         "No filler or preamble. On the very last line write exactly: CONFIDENCE: <integer 0-100>"
     ),
     "tier2": (
-        "You are a clear, accurate assistant. Give a concise, well-structured answer. "
+        "You are a clear, thorough assistant. Explain every relevant point clearly using "
+        "well-structured bullet points or sections without skipping details. "
         "On the very last line write exactly: CONFIDENCE: <integer 0-100>"
     ),
     "tier3": (
@@ -68,6 +69,29 @@ TIER_PROMPTS = {
     ),
 }
 NOT_COVERED = "not covered in the provided documents"
+
+# Patterns that require detailed multi-point explanation over an uploaded document
+DOC_MODERATE_RE = re.compile(
+    r"\b(about|explain|detail|details|detailed|project|projects|experience|skill|skills|"
+    r"summary|summarize|overview|elaborate|describe|list|all|every|everything|analyze|"
+    r"review|feedback|improve|strength|weakness|education|certification|achievements?)\b",
+    flags=re.I,
+)
+# Simple direct fact lookups that should stay in EASY (tier1)
+DOC_FACT_LOOKUP_RE = re.compile(
+    r"\b(name|email|phone|number|mobile|contact|cgpa|gpa|percentage|university|college|year|degree|location|city|github|linkedin)\b",
+    flags=re.I,
+)
+
+
+def _needs_detailed_doc_answer(query: str) -> bool:
+    q = query.strip()
+    if DOC_MODERATE_RE.search(q):
+        return True
+    # If it's a pure short fact lookup (e.g., "what is the name of student"), keep it easy
+    if DOC_FACT_LOOKUP_RE.search(q) and len(q.split()) <= 10:
+        return False
+    return False
 
 
 def _clean(text):
@@ -156,11 +180,17 @@ class NeuroRoute:
         return ctx, score
 
     @staticmethod
-    def _build_prompt(query, ctx, history_text="", strict=True):
+    def _build_prompt(query, ctx, history_text="", strict=True, detailed=False):
         hist_block = f"Conversation history:\n{history_text}\n\n" if history_text else ""
+        detail_hint = (
+            "Provide a complete, well-structured breakdown covering every relevant item and detail from the document. "
+            if detailed
+            else ""
+        )
         if ctx and not strict:
             return (
                 f"{hist_block}Use the uploaded document context below to answer the user's question accurately. "
+                f"{detail_hint}"
                 f"If the answer is not in the document, say so clearly.\n\nContext:\n{ctx}\n\nCurrent question: {query}"
             )
         if ctx:
@@ -227,7 +257,7 @@ class NeuroRoute:
             return cached
 
         steps = []
-        # Always estimate complexity & risk on the clean user query ONLY (never on full PDF text)
+        # Estimate complexity & risk on clean user query only
         est = estimate(query)
 
         # Inherit high-risk domain on short elliptical follow-ups (skip if querying uploaded user doc)
@@ -238,6 +268,16 @@ class NeuroRoute:
                 est["level"] = "high"
                 est["risk_domains"] = prev_est["risk_domains"]
                 est["source"] = f"{est.get('source', 'ml')}+context_risk"
+
+        # Smart Document Routing:
+        # - Summaries / project explanations / "in detail" -> MODERATE (tier2)
+        # - Simple factual lookups ("what is my name") -> EASY (tier1)
+        detailed_doc_mode = False
+        if has_doc and not force_tier and est["level"] == "easy":
+            if _needs_detailed_doc_answer(query):
+                est["level"] = "moderate"
+                est["source"] = f"{est.get('source', 'ml')}+doc_synthesis"
+                detailed_doc_mode = True
 
         if force_tier in LADDER:
             est["level"] = "high" if force_tier == "tier3" else est["level"]
@@ -268,7 +308,7 @@ class NeuroRoute:
                                     escalations=0, terminated="tool_deterministic",
                                     cache_key=cache_key if can_cache else None)
 
-        # 2) Dynamic retrieval gate (use full doc_context directly when uploaded PDF is active)
+        # 2) Dynamic retrieval gate
         ctx, retr_score, use_ctx = None, None, False
         if doc_context:
             ctx = doc_context
@@ -303,7 +343,13 @@ class NeuroRoute:
         try:
             while True:
                 role = LADDER[idx]
-                prompt = self._build_prompt(query, context, history_text=history_text, strict=not has_doc)
+                prompt = self._build_prompt(
+                    query,
+                    context,
+                    history_text=history_text,
+                    strict=not has_doc,
+                    detailed=(detailed_doc_mode or role in ("tier2", "tier3")),
+                )
                 r = self._call(role, prompt, TIER_PROMPTS[role], steps)
                 answer, self_conf = parse_answer(r["text"])
                 verdict = None
