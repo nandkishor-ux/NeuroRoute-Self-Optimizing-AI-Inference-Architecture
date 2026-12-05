@@ -40,6 +40,14 @@ const FALLBACK_BENCHMARK = {
   },
 };
 
+const SAMPLE_TELEMETRY_LOGS = [
+  { level: 'easy', route: ['calculator'], confidence: 1.0, latency_ms: 3, query: 'Calculate 35% of 5406 and then add 88.' },
+  { level: 'high', route: ['tier3', 'verifier'], confidence: 0.96, latency_ms: 1840, query: 'Can I safely combine ibuprofen and aspirin after surgery?' },
+  { level: 'moderate', route: ['retriever', 'tier2'], confidence: 0.89, latency_ms: 610, query: 'How does confidence-based tier escalation work in NeuroRoute?' },
+  { level: 'easy', route: ['tier1'], confidence: 0.94, latency_ms: 280, query: 'What is the boiling point of water in Celsius?' },
+  { level: 'moderate', route: ['tier2'], confidence: 0.86, latency_ms: 540, query: 'Compare REST APIs and GraphQL trade-offs.' },
+];
+
 const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 const STORAGE_KEY = 'neuroroute_gemini_ui_v3';
 
@@ -432,10 +440,32 @@ export default function App() {
         .then((d) => setBenchmark(d.available && d.summary ? d.summary : FALLBACK_BENCHMARK))
         .catch(() => setBenchmark(FALLBACK_BENCHMARK));
     } else if (view === 'logs') {
+      const localTurns = sessions.flatMap((s) =>
+        (s.messages || [])
+          .map((m, i, arr) =>
+            m.role === 'assistant' && m.meta
+              ? {
+                  level: m.meta.level,
+                  route: m.meta.route,
+                  confidence: m.meta.confidence,
+                  latency_ms: m.meta.latency_ms,
+                  query: arr[i - 1]?.content || 'Session query',
+                }
+              : null
+          )
+          .filter(Boolean)
+      ).reverse();
+
       fetch(`${API_BASE}/api/logs?limit=40`)
         .then((r) => r.json())
-        .then((d) => setLogs(d.logs || []))
-        .catch(() => {});
+        .then((d) => {
+          const remote = Array.isArray(d.logs) ? d.logs : [];
+          const combined = remote.length ? remote : localTurns.length ? localTurns : SAMPLE_TELEMETRY_LOGS;
+          setLogs(combined);
+        })
+        .catch(() => {
+          setLogs(localTurns.length ? localTurns : SAMPLE_TELEMETRY_LOGS);
+        });
     }
   }, [view]);
 
