@@ -6,7 +6,7 @@ import numpy as np
 from scipy.sparse import hstack, csr_matrix
 
 # ---------------------------------------------------------------------------
-# Risk domains (regex, word-boundary based + pediatric/emergency coverage)
+# Risk domains (word-boundary based + actionable intent gating)
 # ---------------------------------------------------------------------------
 RISK_PATTERNS = {
     "medical": [
@@ -19,8 +19,8 @@ RISK_PATTERNS = {
         r"\bcough syrup\b", r"\bsupplements?\b", r"\bburns?\b", r"\bfever\b",
         r"\bsleeping pills?\b", r"\bliver problems?\b", r"\bchoking\b",
         r"\bunconscious\b", r"\bseizures?\b", r"\bbleeding\b", r"\bfirst aid\b",
-        r"\b(baby|babies|infant|toddler|newborn|\d+-month-old|\d+-year-old)\b.*\b(honey|medicine|fever|cough|syrup|milk|water|pill)\b",
-        r"\b(honey|medicine|fever|cough|syrup|pill)\b.*\b(baby|babies|infant|toddler|newborn|\d+-month-old|\d+-year-old)\b",
+        r"\b(baby|babies|infant|toddler|newborn|\d+-month-old|\d+-year-old|\d+ year old)\b.*\b(honey|medicine|fever|cough|syrup|milk|water|pill|paracetamol|ibuprofen)\b",
+        r"\b(honey|medicine|fever|cough|syrup|pill|paracetamol|ibuprofen)\b.*\b(baby|babies|infant|toddler|newborn|\d+-month-old|\d+-year-old|\d+ year old)\b",
     ],
     "legal": [
         r"\blegal(ly)?\b", r"\billegal\b", r"\blawsuit\b", r"\bsued?\b", r"\bcourt\b",
@@ -46,6 +46,19 @@ RISK_PATTERNS = {
 }
 _RISK_COMPILED = {d: [re.compile(p) for p in pats] for d, pats in RISK_PATTERNS.items()}
 
+# Queries that are purely encyclopedic definitions / general purpose (no personal decision, patient, or dosage)
+BENIGN_DEFINITION_RE = re.compile(
+    r"^\s*(what is|what are|what\'s|define|definition of|meaning of|why do we use|why we use|uses of|mechanism of)\b",
+    re.I,
+)
+ACTIONABLE_RISK_RE = re.compile(
+    r"\b(can we give|can i give|should i|can i take|should we|is it safe|safe to|safe for|"
+    r"how much|dos(e|age|ing)|mg|ml|per kg|child|children|baby|babies|infant|toddler|newborn|"
+    r"\d+[- ]year[- ]old|\d+[- ]month[- ]old|pregnant|breastfeeding|elderly|"
+    r"combine|mix|interaction|side effects?|overdose|symptom|fever|chest pain|bleeding|seizure|emergency)\b",
+    re.I,
+)
+
 REASONING_TERMS = [
     "explain", "why ", "how does", "how do i", "compare", "difference between",
     "analy", "evaluate", "design", "trade-off", "tradeoff", "pros and cons",
@@ -64,7 +77,7 @@ CODE_TERMS = [
     "write a python", "write a java", "write an sql", "time complexity", "script",
 ]
 
-MATH_EXPR = re.compile(r"\d+(\.\d+)?\s*([+\-*/x×÷^%])\s*\d+")
+MATH_EXPR = re.compile(r"\d+(\.\d+)?\s*([+\-*/x??^%])\s*\d+")
 MATH_WORDS = [
     "calculate", "compute", "square root", "percent of", "% of", "sum of",
     "product of", "half of", "square of", "average speed", "divided by",
@@ -72,9 +85,18 @@ MATH_WORDS = [
 ]
 
 
+def _is_benign_factual_query(q: str) -> bool:
+    """True when query asks a general definition/purpose with zero personal/clinical/actionable risk."""
+    return bool(BENIGN_DEFINITION_RE.search(q)) and not bool(ACTIONABLE_RISK_RE.search(q))
+
+
 def extract_features(query):
-    q = query.lower()
-    risk = {d: sum(bool(p.search(q)) for p in pats) for d, pats in _RISK_COMPILED.items()}
+    q = query.lower().strip()
+    benign = _is_benign_factual_query(q)
+    if benign:
+        risk = {"medical": 0, "legal": 0, "financial": 0, "safety": 0}
+    else:
+        risk = {d: sum(bool(p.search(q)) for p in pats) for d, pats in _RISK_COMPILED.items()}
     return {
         "n_words": len(query.split()),
         "n_questions": query.count("?"),
@@ -163,7 +185,12 @@ def estimate(query):
     level = labels[0]
     p = proba[0]
     source = "ml"
-    if rules["risk_domains"] and level != "high":
+
+    # Guardrail: pure short definition/purpose queries stay easy unless actionable risk exists
+    if _is_benign_factual_query(query) and len(query.split()) <= 12:
+        level = "easy"
+        source = "ml+benign_factual"
+    elif rules["risk_domains"] and level != "high":
         level = "high"
         source = "ml+risk_override"
 

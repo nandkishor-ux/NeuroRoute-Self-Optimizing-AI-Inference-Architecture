@@ -54,8 +54,8 @@ BASE_CFG = {
 
 TIER_PROMPTS = {
     "tier1": (
-        "You are a fast, direct assistant. Answer in 1 to 2 crisp sentences maximum. "
-        "No filler or preamble. On the very last line write exactly: CONFIDENCE: <integer 0-100>"
+        "You are a fast, direct assistant. Answer the user's factual or definition question in 2 to 3 crisp sentences maximum. "
+        "No filler, preamble, or unsolicited dosing tables. On the very last line write exactly: CONFIDENCE: <integer 0-100>"
     ),
     "tier2": (
         "You are a clear, thorough assistant. Explain every relevant point clearly using "
@@ -143,6 +143,30 @@ def _format_history(history, max_turns=6):
         if content:
             lines.append(f"{role}: {content[:600]}")
     return "\n".join(lines)
+
+
+
+def _build_planned_graph(level: str, needs_tool: bool, use_ctx: bool, has_doc_ctx: bool, cfg: dict) -> dict:
+    start_tier = START_TIER.get(level, "tier1")
+    nodes = ["input", "estimator"]
+    if needs_tool:
+        nodes.append("calculator")
+    else:
+        if has_doc_ctx:
+            nodes.append("doc-context")
+        elif use_ctx:
+            nodes.append("retriever")
+        nodes.append(start_tier)
+        if level == "high" and cfg.get("verify_high", True):
+            nodes.append("verifier")
+    edges = [[nodes[i], nodes[i + 1]] for i in range(len(nodes) - 1)]
+    return {
+        "nodes": nodes,
+        "edges": edges,
+        "initial_tier": start_tier,
+        "allocated_max_tokens": cfg["max_tokens"].get(start_tier, 500),
+        "budget_ms": cfg.get("budget_ms", 25000),
+    }
 
 
 class NeuroRoute:
@@ -251,7 +275,8 @@ class NeuroRoute:
 
     def run(self, query, history=None, force_tier=None, has_custom_docs=False, doc_context=None):
         t0 = time.perf_counter()
-        history_text = _format_history(history)
+        has_pronoun_ref = bool(re.search(r'\b(it|its|this|that|these|those|they|them)\b', query, re.I))
+        history_text = _format_history(history, max_turns=2) if has_pronoun_ref else ""
         has_doc = bool(has_custom_docs or doc_context)
         can_cache = self.use_cache and not history_text and not force_tier and not has_doc
         cache_key = hashlib.sha256(f"{self.preset}:{query.strip().lower()}".encode()).hexdigest()[:16]
@@ -274,14 +299,7 @@ class NeuroRoute:
         # Estimate complexity & risk on clean user query only, then calibrate over-escalation
         est = _calibrate_complexity(query, estimate(query))
 
-        # Inherit high-risk domain on short elliptical follow-ups (skip if querying uploaded user doc)
-        if history and not has_doc and len(query.split()) <= 8 and est["level"] != "high":
-            prev_user = " ".join(m.get("content", "") for m in history[-4:] if m.get("role") == "user")
-            prev_est = estimate(prev_user) if prev_user else {}
-            if prev_est.get("risk_domains"):
-                est["level"] = "high"
-                est["risk_domains"] = prev_est["risk_domains"]
-                est["source"] = f"{est.get('source', 'ml')}+context_risk"
+        # Independent Hospital-Triage Principle: never inherit risk_domains or level from prior turns.
 
         # Smart Document Routing:
         # - Summaries / project explanations / "in detail" -> MODERATE (tier2)
@@ -340,6 +358,7 @@ class NeuroRoute:
                 use_ctx, retr_score = True, score
         context = ctx if use_ctx else None
         meta["used_retrieval"] = use_ctx
+        meta["planned_graph"] = _build_planned_graph(level, False, use_ctx, bool(doc_context), self.cfg)
 
         # 3) Starting tier + budget ceiling
         start_role = force_tier if force_tier in LADDER else START_TIER[level]
