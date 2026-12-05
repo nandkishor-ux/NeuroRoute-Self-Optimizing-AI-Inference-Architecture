@@ -9,5 +9,6 @@ def _gpu_hook():
 with gr.Blocks(title="NeuroRoute API") as demo:
     gr.Markdown("## NeuroRoute Adaptive AI Inference API (`SNH-AI-02`)\nBackend is live. Use `/api/health` or `/docs`.")
 
-app = gr.mount_gradio_app(fastapi_app, demo, path="/ui")
-demo.launch(app=app)
+demo.launch(prevent_thread_lock=True)
+demo.app.mount("/", fastapi_app)
+demo.block_thread()
