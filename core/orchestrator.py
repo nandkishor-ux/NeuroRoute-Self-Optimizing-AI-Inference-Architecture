@@ -1,4 +1,4 @@
-"""NeuroRoute v2.3.2 orchestrator (Multi-Turn + Smart Doc Depth Routing + Savings Telemetry)."""
+"""NeuroRoute v2.3.3 orchestrator (Calibrated Tiering + Smart Doc Depth Routing + Savings Telemetry)."""
 import hashlib
 import json
 import os
@@ -70,16 +70,20 @@ TIER_PROMPTS = {
 }
 NOT_COVERED = "not covered in the provided documents"
 
-# Patterns that require detailed multi-point explanation over an uploaded document
 DOC_MODERATE_RE = re.compile(
     r"\b(about|explain|detail|details|detailed|project|projects|experience|skill|skills|"
     r"summary|summarize|overview|elaborate|describe|list|all|every|everything|analyze|"
     r"review|feedback|improve|strength|weakness|education|certification|achievements?)\b",
     flags=re.I,
 )
-# Simple direct fact lookups that should stay in EASY (tier1)
 DOC_FACT_LOOKUP_RE = re.compile(
     r"\b(name|email|phone|number|mobile|contact|cgpa|gpa|percentage|university|college|year|degree|location|city|github|linkedin)\b",
+    flags=re.I,
+)
+TRUE_HIGH_REASONING_RE = re.compile(
+    r"\b(prove|mathematical proof|theorem|distributed consensus|byzantine|zero-knowledge|"
+    r"cryptographic|multi-region failover|diagnose|contraindication|dosage|overdose|surgery|"
+    r"liability|statute|compliance|portfolio risk|fiduciary)\b",
     flags=re.I,
 )
 
@@ -88,10 +92,20 @@ def _needs_detailed_doc_answer(query: str) -> bool:
     q = query.strip()
     if DOC_MODERATE_RE.search(q):
         return True
-    # If it's a pure short fact lookup (e.g., "what is the name of student"), keep it easy
     if DOC_FACT_LOOKUP_RE.search(q) and len(q.split()) <= 10:
         return False
     return False
+
+
+def _calibrate_complexity(query: str, est: dict) -> dict:
+    """Prevent non-risk analytical/comparison questions from over-escalating to Tier 3."""
+    if est.get("level") == "high" and not est.get("risk_domains"):
+        q = query.strip()
+        words = q.split()
+        if len(words) < 28 and not TRUE_HIGH_REASONING_RE.search(q):
+            est["level"] = "moderate"
+            est["source"] = f"{est.get('source', 'ml')}+calibrated_moderate"
+    return est
 
 
 def _clean(text):
@@ -257,8 +271,8 @@ class NeuroRoute:
             return cached
 
         steps = []
-        # Estimate complexity & risk on clean user query only
-        est = estimate(query)
+        # Estimate complexity & risk on clean user query only, then calibrate over-escalation
+        est = _calibrate_complexity(query, estimate(query))
 
         # Inherit high-risk domain on short elliptical follow-ups (skip if querying uploaded user doc)
         if history and not has_doc and len(query.split()) <= 8 and est["level"] != "high":
