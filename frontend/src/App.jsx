@@ -1,1 +1,1 @@
-﻿Get-Clipboard -Raw | Set-Content -Path "D:\Neurorouter\neuroroute\frontend\src\App.jsx" -Encoding UTF8
+Get-Clipboard -Raw | Set-Content -Path "D:\Neurorouter\neuroroute\frontend\src\App.jsx" -Encoding UTF8
