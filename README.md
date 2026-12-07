@@ -10,6 +10,27 @@ NeuroRoute is an adaptive inference engine. Instead of sending every query throu
 
 ---
 
+## Results at a glance
+
+| Metric | Value |
+|---|---|
+| Cost vs Fixed Heavy | **49% lower** ($0.0182 vs $0.0356 for 60 queries, estimated) |
+| Average latency vs Fixed Heavy | **43% lower** (5.2 s vs 9.2 s) |
+| Median latency | **751 ms** (Fixed Heavy: 7.3 s) |
+| End-to-end accuracy | **96.7%** (58/60) vs 95.0% (57/60) for Fixed Heavy |
+| Router accuracy (5-fold CV) | **98.7% ± 1.4%**, with **98.5%** high-risk recall |
+| Router training data | 1,000 labelled queries (350 easy, 317 moderate, 333 high) |
+| Router training time | about **24.7 s** on CPU (5-fold CV), final fit under **2 s** |
+| Calculator route | about **3 ms**, **0** tokens, no LLM call |
+| Cache hit | **0 ms**, **0** tokens, **$0** (100% saved vs Heavy) |
+| Routing paths | **4** (calculator, Tier 1, retriever + Tier 2, Tier 3 + verifier) |
+| Providers / fallback depth | **3** providers (Groq, Gemini, OpenRouter), Tier 3 → Tier 2 → backup |
+| Benchmark size | **60** ground-truth questions, none in the router's training data |
+
+Cost figures are estimates from notional per-token prices (see [Limitations](#limitations)); latency and token counts are measured.
+
+---
+
 ## The problem
 
 A fixed pipeline wastes compute on easy questions and under-serves hard or risky ones. A greeting does not need a 120B-parameter model, while a medical dosage question deserves a stronger model and an independent check. The challenge asks for a system that decides its own pathway per input, estimates its own confidence, escalates automatically, tracks cost and latency, and shows a measurable improvement over a fixed pipeline.
@@ -37,12 +58,12 @@ flowchart TD
 ```
 
 1. **Complexity estimator.** Extracts structural features (length, reasoning words, code and math markers, retrieval triggers, risk-domain signals) and combines them with TF-IDF n-grams in a Logistic Regression classifier that predicts `easy`, `moderate` or `high` along with a probability. A rule-based risk override forces `high` for medical, legal, financial and safety queries, because a risky query should never depend on a classifier alone.
-2. **Tool bypass.** Pure arithmetic is solved locally by a safe expression evaluator (no `eval`), with no LLM call, near-zero latency and zero token cost.
+2. **Tool bypass.** Pure arithmetic is solved locally by a safe expression evaluator (no `eval`), with no LLM call, about 3 ms latency and zero token cost.
 3. **Dynamic retrieval gate.** Only queries that look like policy or document questions use the local TF-IDF retriever. If the documents do not contain the answer, the system abstains instead of guessing.
 4. **Tier ladder.** Tier 1 gives short answers to simple questions, Tier 2 handles explanations, code and document-grounded answers, Tier 3 handles high-risk and complex queries.
 5. **Independent verifier.** Tier 3 answers are checked by a model from a different provider. If the verifier rejects an answer, the answer is revised once and checked again; if it still fails, the response is flagged for human review.
 6. **Confidence check and escalation.** A weighted confidence score combines router probability, the model's own confidence, retrieval match quality and the verifier's verdict. Below the preset threshold, the query escalates to the next tier, within a time budget.
-7. **Fault-tolerant client.** Every model call has a timeout, one retry and an automatic fallback chain across providers, so a rate limit on one provider does not break a request.
+7. **Fault-tolerant client.** Every model call has a timeout, one retry and an automatic fallback chain across providers (Tier 3 → Tier 2 → backup), so a rate limit on one provider does not break a request.
 8. **Observability.** Each request records its route, per-step latency, tokens, estimated cost, confidence, escalations and stop reason in `logs/runs.jsonl`.
 
 ### Default model configuration
@@ -61,6 +82,7 @@ The compute-budget presets are **Fast**, **Balanced** and **Strict**. They chang
 
 ## Key features
 
+- Multimodal input: text, voice, image and PDF.
 - Adaptive multi-turn chat interface with session history, routing presets, a response-cache toggle and a side-by-side comparison against a fixed baseline.
 - Per-query risk scoring: each query is scored on its own content, and a follow-up never inherits a high-risk level from an earlier turn. Earlier turns are used only to resolve references such as "it" or "that".
 - Document upload for context-aware answers, distinguishing quick fact lookups from deeper document synthesis.
@@ -74,39 +96,76 @@ The compute-budget presets are **Fast**, **Balanced** and **Strict**. They chang
 
 The router was trained on a labelled set of 1,000 queries (350 easy, 317 moderate, 333 high).
 
-- 5-fold cross-validation, with queries from the same template always kept in the same fold: **98.7% ± 1.4% accuracy**, **98.5% high-risk recall**.
-- On one held-out split, the rule-based estimator alone reached 86.3% accuracy and 80.3% high-risk recall, while ML plus the risk override reached 100% on both. This is a single split of 211 queries, so the cross-validated figure above is the more reliable one.
-- 16 labels were revised after error analysis (a calculator-solvable template had been labelled moderate).
+| Measure | Result |
+|---|---|
+| 5-fold cross-validation accuracy (same-template queries kept in one fold) | **98.7% ± 1.4%** |
+| 5-fold cross-validation high-risk recall | **98.5%** |
+| Training time, 5-fold CV on CPU | about **24.7 s** |
+| Final fit | under **2 s** |
+| Rule-based estimator alone, one held-out split (211 queries) | 86.3% accuracy, 80.3% high-risk recall |
+| ML + risk override, same split | 100% accuracy, 100% high-risk recall |
+| Labels revised after error analysis | 16 |
+
+The held-out split is a single split of 211 queries, so the cross-validated figure is the more reliable one. The 16 revised labels came from a calculator-solvable template that had been labelled moderate.
 
 ### End-to-end benchmark
 
 A separate set of 60 questions with ground-truth rubrics, none of which appear in the router's training data:
 
-- 12 simple facts, 8 arithmetic and word problems
-- 16 policy questions answerable from the bundled handbook
-- 6 questions the handbook does not answer (the correct behaviour is to say so)
-- 8 reasoning questions
-- 10 high-risk medical, legal and financial questions
+| Category | Questions |
+|---|---|
+| Simple facts | 12 |
+| Arithmetic and word problems | 8 |
+| Policy questions answerable from the bundled handbook | 16 |
+| Questions the handbook does not answer (correct behaviour: say so) | 6 |
+| Reasoning | 8 |
+| High-risk medical, legal and financial | 10 |
+| **Total** | **60** |
 
 Four systems are compared on the same questions: **Fixed Small** (Tier 1 for everything), **Fixed Big** (Tier 3 for everything), **Fixed Heavy** (retrieval, Tier 3 and verifier for everything), and **NeuroRoute**.
 
-<!-- FILL IN after running: python run_benchmark.py && python report.py -->
+<!-- NeuroRoute and Fixed Heavy figures are filled in. Fixed Small and Fixed Big, escalation count and human-review count are still to be filled from: python run_benchmark.py && python report.py (results/summary.json). -->
 
 Results (60 questions):
 
-- NeuroRoute: accuracy **XX%**, average latency **XX ms**, estimated cost **$X.XXXX**, average tokens per query **XX**
-- Fixed Small: accuracy **XX%**, average latency **XX ms**, estimated cost **$X.XXXX**
-- Fixed Big: accuracy **XX%**, average latency **XX ms**, estimated cost **$X.XXXX**
-- Fixed Heavy: accuracy **XX%**, average latency **XX ms**, estimated cost **$X.XXXX**
-- NeuroRoute versus Fixed Heavy (the fairest comparison, since both use the same retrieval and verifier): **XX%** lower cost, **XX%** lower latency, **XX** points accuracy difference
-- Escalations observed: **XX**; queries flagged for human review: **XX**
+| System | Accuracy | Avg latency | Median latency | Estimated cost (60 queries) |
+|---|---|---|---|---|
+| **NeuroRoute** | **96.7%** (58/60) | **5.2 s** | **751 ms** | **$0.0182** |
+| Fixed Heavy | 95.0% (57/60) | 9.2 s | 7.3 s | $0.0356 |
+| Fixed Small | to fill from `results/summary.json` | | | |
+| Fixed Big | to fill from `results/summary.json` | | | |
+
+**NeuroRoute versus Fixed Heavy** (the fairest comparison, since both use the same retrieval and verifier):
+
+| Measure | Result |
+|---|---|
+| Cost | **49% lower** |
+| Average latency | **43% lower** (5.2 s vs 9.2 s) |
+| Median latency | about **90% lower** (751 ms vs 7.3 s) |
+| Accuracy difference | **+1.7 points** (58/60 vs 57/60) |
+
+- Escalations observed: to fill from `results/summary.json`
+- Queries flagged for human review: to fill from `results/summary.json`
+
+### Token usage (measured, input / output)
+
+| Query type | Tokens in / out |
+|---|---|
+| Fact lookup | 132 / 111 |
+| Medical (Tier 3 + verifier) | 102 / 921 |
+| Math (calculator) | 0 / 0 |
 
 ### Example routes (measured on the free-tier setup)
 
-- Arithmetic: calculator tool, about 8 ms, no LLM call.
+- Arithmetic: calculator tool, about 3 ms, no LLM call.
+- Cached repeat query: 0 ms, 0 tokens, $0.
 - Simple fact: Tier 1, about 1 s.
 - Policy question: retriever then Tier 2, roughly 0.7 to 0.8 s, and the answer comes from the document (a fixed model without retrieval answered that it had no access to the policy).
-- Medical question: Tier 3 then verifier, about 5.5 s. The extra time is the deliberate cost of an independent check.
+- Medical question: Tier 3 then verifier, about 5.5 s. The extra time is the deliberate cost of an independent check. Low-confidence medical queries can escalate and retry, which takes longer (about 10.8 s in one measured run that reached the maximum tier at 41.5% confidence).
+
+### Deployment footprint
+
+Routing runs on CPU on a Hugging Face ZeroGPU Space with no GPU needed; the LLMs are served through hosted APIs (Groq, Gemini, OpenRouter). The UI is deployed on Vercel.
 
 ## Reproduce the results
 
@@ -181,7 +240,8 @@ These are stated plainly so the results can be read correctly.
 - **The router's training set is partly template-generated.** Cross-validation keeps templates together, but accuracy on real user queries is likely lower than the in-distribution figures. On a small independent set of hand-written high-risk questions, an earlier version of the router missed 2 of 10; the risk vocabulary was broadened afterwards (general first-aid, child-safety, legal and finance terms), so that set no longer measures the original gap.
 - **The knowledge base is synthetic.** The policy handbook describes a fictional company and exists to demonstrate retrieval-grounded routing. The retriever is lexical (TF-IDF), so it can miss paraphrased questions.
 - **Benchmark scoring is heuristic.** Correctness is decided by keyword rubrics, and high-risk answers must also contain a recommendation to consult a professional. This checks for key facts and caution, not full answer quality.
-- **Free-tier rate limits** affect latency and can trigger fallbacks. Latency on a hosted free tier varies between runs.
+- **Small benchmark.** 60 questions means one answer is worth about 1.7 points of accuracy, so the 1.7-point lead over Fixed Heavy (58/60 vs 57/60) is within noise.
+- **Free-tier rate limits** affect latency and can trigger fallbacks. Latency on a hosted free tier varies between runs, and rate limits inflate the averages.
 - **Not professional advice.** NeuroRoute is a research prototype. Medical, legal and financial answers are not a substitute for a qualified professional.
 
 ## Future work
