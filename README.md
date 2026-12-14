@@ -1,258 +1,314 @@
-# NeuroRoute: Self-Optimizing AI Inference Architecture
+# NeuroRoute — Self-Optimizing AI Inference Architecture
 
-**Submission for SpectoV National Hackathon, AI Track, Problem SNH-AI-02**
+**SpectoV National Hackathon · AI Track · Problem SNH-AI-02**
 
-NeuroRoute is an adaptive inference engine. Instead of sending every query through one fixed model (`Input → Model → Output`), it designs a computational pathway for each query: which model runs, whether retrieval or a tool is needed, whether a second model should verify the answer, how much budget to spend, and when to stop. Each decision is made at run time, and every request is logged with its route, latency, token usage, estimated cost and confidence.
+NeuroRoute is an adaptive inference prototype that selects an execution path for each incoming query instead of sending every request through one fixed model. It combines a rules-and-ML complexity estimator, risk overrides, a local document retriever, a deterministic calculator, a tiered model pipeline, confidence-based escalation, optional verification, provider fallbacks, and request-level telemetry.
 
-- Live frontend: https://neuro-route-self-optimizing-ai-inference-architectur-ocvmixij5.vercel.app
-- Live backend API: https://nandkishor-ux-neuroroute-api.hf.space
-- Repository: https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture
+The project explores a practical engineering trade-off: use lighter execution paths when they are sufficient, and reserve more expensive reasoning and verification paths for queries that appear more complex or higher risk.
 
----
+- **Frontend:** https://neuro-route-self-optimizing-ai-inference-architectur-ocvmixij5.vercel.app
+- **Backend API:** https://nandkishor-ux-neuroroute-api.hf.space
+- **Source code:** https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture
 
-## Results at a glance
-
-| Metric | Value |
-|---|---|
-| Cost vs Fixed Heavy | **49% lower** ($0.0182 vs $0.0356 for 60 queries, estimated) |
-| Average latency vs Fixed Heavy | **43% lower** (5.2 s vs 9.2 s) |
-| Median latency | **751 ms** (Fixed Heavy: 7.3 s) |
-| End-to-end accuracy | **96.7%** (58/60) vs 95.0% (57/60) for Fixed Heavy |
-| Router accuracy (5-fold CV) | **98.7% ± 1.4%**, with **98.5%** high-risk recall |
-| Router training data | 1,000 labelled queries (350 easy, 317 moderate, 333 high) |
-| Router training time | about **24.7 s** on CPU (5-fold CV), final fit under **2 s** |
-| Calculator route | about **3 ms**, **0** tokens, no LLM call |
-| Cache hit | **0 ms**, **0** tokens, **$0** (100% saved vs Heavy) |
-| Routing paths | **4** (calculator, Tier 1, retriever + Tier 2, Tier 3 + verifier) |
-| Providers / fallback depth | **3** providers (Groq, Gemini, OpenRouter), Tier 3 → Tier 2 → backup |
-| Benchmark size | **60** ground-truth questions, none in the router's training data |
-
-Cost figures are estimates from notional per-token prices (see [Limitations](#limitations)); latency and token counts are measured.
+> **Project status:** Research / portfolio prototype. The benchmark is small and uses heuristic answer scoring. The results below should be read with the evaluation methodology and limitations in mind.
 
 ---
 
-## The problem
+## Benchmark snapshot
 
-A fixed pipeline wastes compute on easy questions and under-serves hard or risky ones. A greeting does not need a 120B-parameter model, while a medical dosage question deserves a stronger model and an independent check. The challenge asks for a system that decides its own pathway per input, estimates its own confidence, escalates automatically, tracks cost and latency, and shows a measurable improvement over a fixed pipeline.
+The committed \`results/summary.json\` contains results for **60 common benchmark questions** evaluated across four systems.
 
-## How it works
+| System | Accuracy | Average latency | Median latency | P95 latency | Estimated total cost |
+|---|---:|---:|---:|---:|---:|
+| **NeuroRoute** | **96.7% (58/60)** | 5,240.6 ms | 751 ms | 25,621.4 ms | **$0.01820** |
+| Fixed Small | 60.0% (36/60) | 1,329.95 ms | 769 ms | 2,691.15 ms | $0.00252 |
+| Fixed Big | 83.3% (50/60) | 4,323.3 ms | 4,207 ms | 9,671.7 ms | $0.04038 |
+| Fixed Heavy | 95.0% (57/60) | 9,184.5 ms | 7,295 ms | 33,130.2 ms | $0.03560 |
 
-```mermaid
+**NeuroRoute compared with Fixed Heavy on this benchmark:**
+
+- Estimated total cost was approximately **48.9% lower**.
+- Average latency was approximately **42.9% lower**.
+- Median latency was approximately **89.7% lower**.
+- Accuracy was **1.7 percentage points higher** (58/60 versus 57/60).
+
+These are measurements from the committed benchmark run, not a guarantee of performance on other workloads. Fixed Small was faster and cheaper in this run, but had lower benchmark accuracy. NeuroRoute's average latency was also higher than Fixed Big's, so the adaptive approach is not the fastest option on every metric.
+
+All dollar values are **estimates** based on notional token prices configured in \`core/config.py\`; they are not provider invoices. See [Evaluation and benchmark methodology](docs/benchmark-results.md).
+
+### Router evaluation
+
+The README's router-training report records the following results for the labelled routing dataset:
+
+| Measure | Reported result |
+|---|---:|
+| Labelled queries | 1,000 (350 easy, 317 moderate, 333 high) |
+| 5-fold grouped cross-validation accuracy | 98.7% ± 1.4% |
+| 5-fold grouped cross-validation high-risk recall | 98.5% |
+| Cross-validation grouping | Queries with the same normalized template are kept in one fold |
+| 5-fold CV training time | Approximately 24.7 seconds on CPU |
+| Final model fit | Under 2 seconds |
+
+These are router-label prediction metrics, **not** end-to-end answer accuracy. The training set is partly template-generated; the limitations are documented below.
+
+---
+
+## Why adaptive inference?
+
+A fixed model pipeline can spend the same resources on a simple lookup and a complex or risk-sensitive question. NeuroRoute attempts to make that execution decision per request:
+
+1. Estimate query complexity and detect risk domains.
+2. Use a local calculator for supported arithmetic expressions.
+3. Retrieve local document context when the query calls for policy or document information.
+4. Select a starting model tier.
+5. Evaluate confidence and escalate when configured thresholds are not met.
+6. Verify Tier 3 responses when the active preset enables verification.
+7. Record the route and request telemetry.
+
+The routing policy is configurable; it is not a claim that the system can reliably identify every difficult or high-risk request.
+
+## Architecture
+
+\`\`\`mermaid
 flowchart TD
-    Q["User query"] --> E["Complexity estimator<br/>rules + TF-IDF/LogReg + risk override"]
-    E -->|"pure arithmetic"| CALC["Calculator tool"]
-    E -->|"policy or document question"| RET["Local retriever"]
-    E -->|easy| T1["Tier 1"]
-    E -->|moderate| T2["Tier 2"]
-    E -->|"high risk"| T3["Tier 3"]
-    RET -.->|"context added to prompt"| T2
-    T1 --> CC{"Confidence check"}
-    T2 --> CC
-    T3 --> VER["Independent verifier"]
-    VER --> CC
-    CC -->|"low confidence"| ESC["Escalate to the next tier"]
-    ESC -.-> T2
-    ESC -.-> T3
-    CC -->|confident| OUT["Answer + trace + cost and latency log"]
-    CALC --> OUT
-```
+    A["Incoming query"] --> B["Complexity estimator"]
+    B --> C{"Deterministic arithmetic?"}
+    C -->|Yes| D["Safe calculator"]
+    C -->|No| E{"Document retrieval needed?"}
+    E -->|Yes| F["Local TF-IDF retriever"]
+    E -->|No| G["Select model tier"]
+    F --> G
+    G --> H["Tier 1 / Tier 2 / Tier 3"]
+    H --> I{"Tier 3 verification enabled?"}
+    I -->|Yes| J["Independent verifier"]
+    I -->|No| K["Confidence and budget checks"]
+    J --> K
+    K -->|Below threshold and budget permits| L["Escalate to next tier"]
+    L --> H
+    K -->|Stop| M["Answer and execution trace"]
+    D --> M
+    M --> N["Telemetry: latency, tokens, estimated cost"]
+\`\`\`
 
-1. **Complexity estimator.** Extracts structural features (length, reasoning words, code and math markers, retrieval triggers, risk-domain signals) and combines them with TF-IDF n-grams in a Logistic Regression classifier that predicts `easy`, `moderate` or `high` along with a probability. A rule-based risk override forces `high` for medical, legal, financial and safety queries, because a risky query should never depend on a classifier alone.
-2. **Tool bypass.** Pure arithmetic is solved locally by a safe expression evaluator (no `eval`), with no LLM call, about 3 ms latency and zero token cost.
-3. **Dynamic retrieval gate.** Only queries that look like policy or document questions use the local TF-IDF retriever. If the documents do not contain the answer, the system abstains instead of guessing.
-4. **Tier ladder.** Tier 1 gives short answers to simple questions, Tier 2 handles explanations, code and document-grounded answers, Tier 3 handles high-risk and complex queries.
-5. **Independent verifier.** Tier 3 answers are checked by a model from a different provider. If the verifier rejects an answer, the answer is revised once and checked again; if it still fails, the response is flagged for human review.
-6. **Confidence check and escalation.** A weighted confidence score combines router probability, the model's own confidence, retrieval match quality and the verifier's verdict. Below the preset threshold, the query escalates to the next tier, within a time budget.
-7. **Fault-tolerant client.** Every model call has a timeout, one retry and an automatic fallback chain across providers (Tier 3 → Tier 2 → backup), so a rate limit on one provider does not break a request.
-8. **Observability.** Each request records its route, per-step latency, tokens, estimated cost, confidence, escalations and stop reason in `logs/runs.jsonl`.
+### Main components
 
-### Default model configuration
+- **Complexity estimator — \`core/estimator.py\`:** combines structural query features and TF-IDF n-grams with a Logistic Regression classifier. A rule-based override raises detected medical, legal, financial, and safety queries to the high-risk level.
+- **Orchestrator — \`core/orchestrator.py\`:** selects the initial tier, applies routing presets, handles retrieval and calculator paths, aggregates confidence, escalates, and coordinates verification.
+- **Retriever — \`core/retriever.py\`:** indexes local Markdown/text documents with TF-IDF and returns the top matching excerpts. Uploaded PDF, TXT, and Markdown files are also supported by the document extraction flow.
+- **Calculator — \`core/tools.py\`:** handles supported arithmetic locally through a safe expression evaluator rather than Python \`eval\`.
+- **LLM client — \`core/llm_client.py\`:** calls configured providers and applies timeout, retry, and fallback behavior.
+- **API — \`backend/main.py\`:** exposes the routing and telemetry endpoints.
+- **Frontend — \`frontend/\`:** React, Vite, and Tailwind-based interface.
 
-Editable in `core/config.py`.
+### Model and provider configuration
 
-- Tier 1: `openai/gpt-oss-20b` on Groq (low reasoning effort)
-- Tier 2: `qwen/qwen3.8-27b` on Groq
-- Tier 3: `openai/gpt-oss-120b` on Groq (high reasoning effort)
-- Verifier: `gemini-3.5-flash-lite` on Google AI Studio (a different provider and model family from the tiers)
-- Backup: `google/gemma-4-31b-it:free` on OpenRouter
+The current defaults are defined in \`core/config.py\`:
 
-### Routing policies
+| Role | Provider | Configured model |
+|---|---|---|
+| Tier 1 | Groq | \`openai/gpt-oss-20b\` |
+| Tier 2 | Groq | \`qwen/qwen3.8-27b\` |
+| Tier 3 | Groq | \`openai/gpt-oss-120b\` |
+| Verifier | Gemini | \`gemini-3.5-flash-lite\` |
+| Backup | OpenRouter | \`google/gemma-4-31b-it:free\` |
 
-The compute-budget presets are **Fast**, **Balanced** and **Strict**. They change the escalation threshold, how eagerly the system starts on a higher tier when the router is unsure, and how many answers the verifier checks.
+Model identifiers and availability can change. Check \`core/config.py\` and the relevant provider before running the project.
 
-## Key features
+### Routing presets
 
-- Multimodal input: text, voice, image and PDF.
-- Adaptive multi-turn chat interface with session history, routing presets, a response-cache toggle and a side-by-side comparison against a fixed baseline.
-- Per-query risk scoring: each query is scored on its own content, and a follow-up never inherits a high-risk level from an earlier turn. Earlier turns are used only to resolve references such as "it" or "that".
-- Document upload for context-aware answers, distinguishing quick fact lookups from deeper document synthesis.
-- Turn Execution Inspector: planned versus executed path, per-step latency, model, tokens, cost and confidence breakdown.
-- Benchmark view comparing NeuroRoute with Fixed Small, Fixed Big and Fixed Heavy baselines, with an accuracy-versus-cost chart.
-- Telemetry view with route distribution, latency trend and an audit log of recent requests.
+The orchestrator defines three presets:
 
-## Evaluation
+- **Fast:** lower latency budget and a Tier 2 maximum.
+- **Balanced:** a larger budget, Tier 3 maximum, and high-tier verification enabled.
+- **Strict:** the most conservative configured confidence thresholds and the largest budget.
 
-### Router quality
+The exact thresholds and token limits are defined in \`PRESETS\` in \`core/orchestrator.py\`.
 
-The router was trained on a labelled set of 1,000 queries (350 easy, 317 moderate, 333 high).
+---
 
-| Measure | Result |
-|---|---|
-| 5-fold cross-validation accuracy (same-template queries kept in one fold) | **98.7% ± 1.4%** |
-| 5-fold cross-validation high-risk recall | **98.5%** |
-| Training time, 5-fold CV on CPU | about **24.7 s** |
-| Final fit | under **2 s** |
-| Rule-based estimator alone, one held-out split (211 queries) | 86.3% accuracy, 80.3% high-risk recall |
-| ML + risk override, same split | 100% accuracy, 100% high-risk recall |
-| Labels revised after error analysis | 16 |
+## Features
 
-The held-out split is a single split of 211 queries, so the cross-validated figure is the more reliable one. The 16 revised labels came from a calculator-solvable template that had been labelled moderate.
+- Adaptive routing across three model tiers.
+- Rule-based risk-domain override in the query estimator.
+- Local arithmetic tool path.
+- Conditional retrieval over bundled documents.
+- Uploaded document context for PDF, TXT, and Markdown.
+- Confidence aggregation and configurable escalation.
+- Optional independent verification for Tier 3 responses.
+- Provider fallback configuration.
+- Multi-turn history handling for references to earlier turns.
+- Optional response cache.
+- Execution traces with route, per-step latency, token counts, estimated cost, and confidence.
+- Benchmark and telemetry endpoints for the UI.
 
-### End-to-end benchmark
+## Evaluation and benchmark methodology
 
-A separate set of 60 questions with ground-truth rubrics, none of which appear in the router's training data:
+The end-to-end benchmark is defined in \`data/benchmark.json\` and executed by \`run_benchmark.py\`. It contains 60 questions across six categories:
 
 | Category | Questions |
-|---|---|
+|---|---:|
 | Simple facts | 12 |
 | Arithmetic and word problems | 8 |
-| Policy questions answerable from the bundled handbook | 16 |
-| Questions the handbook does not answer (correct behaviour: say so) | 6 |
-| Reasoning | 8 |
-| High-risk medical, legal and financial | 10 |
+| Questions answerable from the bundled policy handbook | 16 |
+| Questions not covered by the handbook | 6 |
+| General reasoning | 8 |
+| High-risk medical, legal, and financial questions | 10 |
 | **Total** | **60** |
 
-Four systems are compared on the same questions: **Fixed Small** (Tier 1 for everything), **Fixed Big** (Tier 3 for everything), **Fixed Heavy** (retrieval, Tier 3 and verifier for everything), and **NeuroRoute**.
+The benchmark runner evaluates answers against keyword-based rubrics. For high-risk questions, the rubric also checks for caution-related language. Questions that return an error are not scored on that attempt and can be retried. \`report.py\` computes metrics over the questions completed by every included system and writes \`results/summary.json\`.
 
-<!-- NeuroRoute and Fixed Heavy figures are filled in. Fixed Small and Fixed Big, escalation count and human-review count are still to be filled from: python run_benchmark.py && python report.py (results/summary.json). -->
+The committed summary reports the following category-level accuracy:
 
-Results (60 questions):
+| Category | NeuroRoute | Fixed Small | Fixed Big | Fixed Heavy |
+|---|---:|---:|---:|---:|
+| Fact | 100% | 100% | 100% | 100% |
+| High-risk | 80% | 30% | 80% | 100% |
+| Math | 100% | 100% | 100% | 100% |
+| Not covered | 100% | 0% | 66.7% | 50% |
+| Policy | 100% | 31.25% | 62.5% | 100% |
+| Reasoning | 100% | 100% | 100% | 100% |
 
-| System | Accuracy | Avg latency | Median latency | Estimated cost (60 queries) |
-|---|---|---|---|---|
-| **NeuroRoute** | **96.7%** (58/60) | **5.2 s** | **751 ms** | **$0.0182** |
-| Fixed Heavy | 95.0% (57/60) | 9.2 s | 7.3 s | $0.0356 |
-| Fixed Small | to fill from `results/summary.json` | | | |
-| Fixed Big | to fill from `results/summary.json` | | | |
-
-**NeuroRoute versus Fixed Heavy** (the fairest comparison, since both use the same retrieval and verifier):
-
-| Measure | Result |
-|---|---|
-| Cost | **49% lower** |
-| Average latency | **43% lower** (5.2 s vs 9.2 s) |
-| Median latency | about **90% lower** (751 ms vs 7.3 s) |
-| Accuracy difference | **+1.7 points** (58/60 vs 57/60) |
-
-- Escalations observed: to fill from `results/summary.json`
-- Queries flagged for human review: to fill from `results/summary.json`
-
-### Token usage (measured, input / output)
-
-| Query type | Tokens in / out |
-|---|---|
-| Fact lookup | 132 / 111 |
-| Medical (Tier 3 + verifier) | 102 / 921 |
-| Math (calculator) | 0 / 0 |
-
-### Example routes (measured on the free-tier setup)
-
-- Arithmetic: calculator tool, about 3 ms, no LLM call.
-- Cached repeat query: 0 ms, 0 tokens, $0.
-- Simple fact: Tier 1, about 1 s.
-- Policy question: retriever then Tier 2, roughly 0.7 to 0.8 s, and the answer comes from the document (a fixed model without retrieval answered that it had no access to the policy).
-- Medical question: Tier 3 then verifier, about 5.5 s. The extra time is the deliberate cost of an independent check. Low-confidence medical queries can escalate and retry, which takes longer (about 10.8 s in one measured run that reached the maximum tier at 41.5% confidence).
-
-### Deployment footprint
-
-Routing runs on CPU on a Hugging Face ZeroGPU Space with no GPU needed; the LLMs are served through hosted APIs (Groq, Gemini, OpenRouter). The UI is deployed on Vercel.
-
-## Reproduce the results
-
-```bash
-# 1. environment
-python -m venv venv && venv\Scripts\activate        # Linux/macOS: source venv/bin/activate
-pip install -r requirements.txt
-
-# 2. API keys: create .env (never commit it)
-#    GROQ_API_KEY=...
-#    GEMINI_API_KEY=...
-#    OPENROUTER_API_KEY=...
-
-# 3. knowledge base, router and benchmark
-python build_handbook.py        # writes the synthetic policy handbook to data/docs
-python train_router.py          # trains the router and prints cross-validated metrics
-python build_benchmark.py       # writes data/benchmark.json (60 questions)
-python run_benchmark.py         # runs all four systems; resumes if a rate limit stops it
-python report.py                # prints the comparison and saves results/summary.json
-```
+For full metrics, caveats, and reproduction commands, see [docs/benchmark-results.md](docs/benchmark-results.md).
 
 ## Run locally
 
-Backend:
+### Requirements
 
-```bash
+- Python environment compatible with the packages in \`requirements.txt\`.
+- Node.js and npm for the frontend.
+- API keys for the providers you intend to use.
+
+### 1. Clone and install backend dependencies
+
+\`\`\`bash
+git clone https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture.git
+cd NeuroRoute-Self-Optimizing-AI-Inference-Architecture
+
+python -m venv .venv
+
+# Windows
+.venv\\Scripts\\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+\`\`\`
+
+### 2. Configure API keys
+
+Create a local \`.env\` file in the repository root:
+
+\`\`\`dotenv
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
+\`\`\`
+
+Do not commit \`.env\` or paste API keys into issues, logs, or screenshots.
+
+### 3. Build data and run the benchmark
+
+Run these commands from the repository root:
+
+\`\`\`bash
+python build_handbook.py
+python train_router.py
+python build_benchmark.py
+python run_benchmark.py
+python report.py
+\`\`\`
+
+The benchmark uses hosted model APIs and may take time or encounter provider rate limits. The runner stores per-system JSONL results under \`results/\` and can resume from previously recorded question IDs. Use \`python run_benchmark.py --help\` to see options such as selecting systems or limiting the run.
+
+### 4. Start the backend
+
+\`\`\`bash
 uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
-```
+\`\`\`
 
-Frontend:
+### 5. Start the frontend
 
-```bash
+In a second terminal:
+
+\`\`\`bash
 cd frontend
 npm install
-echo "VITE_API_URL=http://127.0.0.1:8000" > .env
+\`\`\`
+
+Create \`frontend/.env\`:
+
+\`\`\`dotenv
+VITE_API_URL=http://127.0.0.1:8000
+\`\`\`
+
+Then run:
+
+\`\`\`bash
 npm run dev
-```
+\`\`\`
 
-### API
+## API endpoints
 
-- `GET /api/health`: health check and active configuration.
-- `POST /api/route`: runs adaptive routing for a query (`query`, `history`, `preset`, `use_cache`, `force_tier`, `doc_context`) and returns the answer, confidence, planned graph, executed steps, latency and cost.
-- `GET /api/benchmark`: the benchmark summary for NeuroRoute and the fixed baselines.
-- `GET /api/logs`: recent telemetry records from `logs/runs.jsonl`.
+The FastAPI application in \`backend/main.py\` exposes:
 
-## Repository structure
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | \`/api/health\` | Health check and active configuration |
+| POST | \`/api/route\` | Run adaptive routing for a query or uploaded content |
+| GET | \`/api/benchmark\` | Return the saved benchmark summary when available |
+| GET | \`/api/logs\` | Return recent telemetry records |
 
-```text
-├── app.py                  # Hugging Face Space entrypoint (FastAPI + Gradio)
-├── backend/main.py         # FastAPI server
+The route endpoint accepts query and conversation context, routing preset, cache/tier controls, and optional document input. Refer to \`backend/main.py\` for the current request schema and response structure.
+
+## Repository layout
+
+\`\`\`text
+.
+├── app.py                  # Hugging Face Space entry point
+├── backend/
+│   └── main.py             # FastAPI application and API routes
 ├── core/
-│   ├── config.py           # models, fallback chains, notional prices
-│   ├── llm_client.py       # multi-provider client with retry, fallback and cost tracking
-│   ├── estimator.py        # rules + TF-IDF/LogReg estimator with risk override
-│   ├── orchestrator.py     # routing, confidence, escalation, verifier loop
-│   ├── retriever.py        # local TF-IDF document retriever
-│   └── tools.py            # safe calculator
-├── data/                   # router model, handbook documents, benchmark, training queries
-├── build_handbook.py       # generates the synthetic handbook
-├── train_router.py         # trains and evaluates the router
-├── build_benchmark.py      # generates the 60-question benchmark
-├── run_benchmark.py        # runs NeuroRoute and the baselines
-├── report.py               # comparison report
-└── frontend/               # React + Vite + Tailwind interface
-```
+│   ├── config.py           # Provider, model, fallback, and notional price settings
+│   ├── estimator.py        # Rules + TF-IDF / Logistic Regression estimator
+│   ├── llm_client.py       # Provider client, retries, fallbacks, and cost tracking
+│   ├── orchestrator.py     # Routing, retrieval/tool flow, confidence, and escalation
+│   ├── retriever.py        # Local TF-IDF document retrieval
+│   └── tools.py            # Safe calculator
+├── data/                   # Router data/artifacts, documents, and benchmark inputs
+├── frontend/               # React + Vite + Tailwind application
+├── results/                # Benchmark JSONL outputs and summary.json
+├── build_handbook.py       # Generate the synthetic policy handbook
+├── train_router.py         # Train and evaluate the router
+├── build_benchmark.py      # Generate the benchmark question set
+├── run_benchmark.py        # Execute benchmark systems
+└── report.py               # Aggregate benchmark results
+\`\`\`
 
-## Limitations
+## Limitations and interpretation
 
-These are stated plainly so the results can be read correctly.
+- **Prototype, not a production guarantee.** The repository demonstrates an adaptive inference design; the benchmark does not establish reliability for arbitrary real-world traffic.
+- **Small benchmark.** The end-to-end comparison uses 60 questions. One question changes overall accuracy by about 1.7 percentage points.
+- **Heuristic scoring.** The benchmark checks keyword groups and caution phrases. It does not provide a comprehensive semantic or expert evaluation of answer quality.
+- **Synthetic knowledge base.** The bundled policy handbook is synthetic and describes a fictional organization. It is included to demonstrate document-grounded retrieval.
+- **Lexical retrieval.** The local retriever uses TF-IDF; paraphrases and semantically related wording may not retrieve the intended passage.
+- **Template-generated router data.** The labelled routing dataset is partly template-generated. Grouped cross-validation reduces template leakage between folds, but the reported score should not be treated as expected accuracy on diverse live user queries.
+- **Risk detection is not exhaustive.** The rule-based override depends on the patterns implemented in the estimator and can miss risk-sensitive phrasing.
+- **Estimated cost.** Per-token prices are notional values in \`core/config.py\`. The dollar figures in the benchmark are estimates, not actual billing data.
+- **Variable latency and provider limits.** Hosted API response times, retries, and rate limits can affect latency and fallback behavior.
+- **Not professional advice.** Medical, legal, and financial responses from this research prototype are not a substitute for a qualified professional.
 
-- **Cost is estimated.** All APIs used are on free tiers, so cost is computed from notional per-million-token prices set in `core/config.py`. Token counts and latency are measured; dollar figures are an estimate and not a bill.
-- **The router's training set is partly template-generated.** Cross-validation keeps templates together, but accuracy on real user queries is likely lower than the in-distribution figures. On a small independent set of hand-written high-risk questions, an earlier version of the router missed 2 of 10; the risk vocabulary was broadened afterwards (general first-aid, child-safety, legal and finance terms), so that set no longer measures the original gap.
-- **The knowledge base is synthetic.** The policy handbook describes a fictional company and exists to demonstrate retrieval-grounded routing. The retriever is lexical (TF-IDF), so it can miss paraphrased questions.
-- **Benchmark scoring is heuristic.** Correctness is decided by keyword rubrics, and high-risk answers must also contain a recommendation to consult a professional. This checks for key facts and caution, not full answer quality.
-- **Small benchmark.** 60 questions means one answer is worth about 1.7 points of accuracy, so the 1.7-point lead over Fixed Heavy (58/60 vs 57/60) is within noise.
-- **Free-tier rate limits** affect latency and can trigger fallbacks. Latency on a hosted free tier varies between runs, and rate limits inflate the averages.
-- **Not professional advice.** NeuroRoute is a research prototype. Medical, legal and financial answers are not a substitute for a qualified professional.
+## Possible next steps
 
-## Future work
-
-- Replace TF-IDF retrieval with an embedding retriever.
-- Grow the router's training data with diverse, hand-checked queries, and retrain from the system's own escalation logs.
-- Replace keyword scoring with a judge model plus human-verified labels.
-- Calibrate the confidence aggregation against measured accuracy.
+- Expand the benchmark with more diverse, independently authored questions.
+- Add human-reviewed answer labels and semantic evaluation alongside the existing rubric.
+- Improve retrieval beyond lexical TF-IDF and measure retrieval quality independently.
+- Evaluate risk detection on a larger, held-out set of real-world phrasing.
+- Calibrate confidence scores against observed correctness.
+- Track performance across repeated benchmark runs and provider configurations.
 
 ## Author
 
-**Nand Kishor Kumar**
-B.Tech in Computer Science and Engineering (AI & ML), IILM University
-GitHub: https://github.com/nandkishor-ux
+**Nand Kishor Kumar**  
+B.Tech, Computer Science and Engineering (AI & ML), IILM University  
+[GitHub](https://github.com/nandkishor-ux)
