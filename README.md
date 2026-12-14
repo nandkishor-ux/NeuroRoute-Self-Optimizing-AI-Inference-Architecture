@@ -6,11 +6,9 @@ NeuroRoute is an adaptive AI inference prototype. Instead of sending every query
 
 The goal is to explore the trade-off between answer quality, latency, and estimated inference cost: use a lighter path when it is sufficient, and allocate more reasoning or verification to requests that appear to need it.
 
-<row>
-  <a href="https://neuro-route-self-optimizing-ai-inference-architectur-ocvmixij5.vercel.app">Live application</a> ·
-  <a href="https://nandkishor-ux-neuroroute-api.hf.space">Hosted API</a> ·
-  <a href="https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture">Source repository</a>
-</row>
+- **Live application:** https://neuro-route-self-optimizing-ai-inference-architectur-ocvmixij5.vercel.app
+- **Hosted API:** https://nandkishor-ux-neuroroute-api.hf.space
+- **Source repository:** https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture
 
 > **Status:** Research / portfolio prototype — not a production reliability or safety guarantee. Benchmark results are from one 60-question run and use heuristic answer scoring. Read the [limitations](#limitations-and-security-notes) before interpreting the results.
 
