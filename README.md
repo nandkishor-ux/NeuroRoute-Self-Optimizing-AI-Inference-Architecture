@@ -16,7 +16,7 @@ The project explores a practical engineering trade-off: use lighter execution pa
 
 ## Benchmark snapshot
 
-The committed \`results/summary.json\` contains results for **60 common benchmark questions** evaluated across four systems.
+The committed `results/summary.json` contains results for **60 common benchmark questions** evaluated across four systems.
 
 | System | Accuracy | Average latency | Median latency | P95 latency | Estimated total cost |
 |---|---:|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ The committed \`results/summary.json\` contains results for **60 common benchmar
 
 These are measurements from the committed benchmark run, not a guarantee of performance on other workloads. Fixed Small was faster and cheaper in this run, but had lower benchmark accuracy. NeuroRoute's average latency was also higher than Fixed Big's, so the adaptive approach is not the fastest option on every metric.
 
-All dollar values are **estimates** based on notional token prices configured in \`core/config.py\`; they are not provider invoices. See [Evaluation and benchmark methodology](docs/benchmark-results.md).
+All dollar values are **estimates** based on notional token prices configured in `core/config.py`; they are not provider invoices. See [Evaluation and benchmark methodology](docs/benchmark-results.md).
 
 ### Router evaluation
 
@@ -69,7 +69,7 @@ The routing policy is configurable; it is not a claim that the system can reliab
 
 ## Architecture
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     A["Incoming query"] --> B["Complexity estimator"]
     B --> C{"Deterministic arithmetic?"}
@@ -88,31 +88,31 @@ flowchart TD
     K -->|Stop| M["Answer and execution trace"]
     D --> M
     M --> N["Telemetry: latency, tokens, estimated cost"]
-\`\`\`
+```
 
 ### Main components
 
-- **Complexity estimator — \`core/estimator.py\`:** combines structural query features and TF-IDF n-grams with a Logistic Regression classifier. A rule-based override raises detected medical, legal, financial, and safety queries to the high-risk level.
-- **Orchestrator — \`core/orchestrator.py\`:** selects the initial tier, applies routing presets, handles retrieval and calculator paths, aggregates confidence, escalates, and coordinates verification.
-- **Retriever — \`core/retriever.py\`:** indexes local Markdown/text documents with TF-IDF and returns the top matching excerpts. Uploaded PDF, TXT, and Markdown files are also supported by the document extraction flow.
-- **Calculator — \`core/tools.py\`:** handles supported arithmetic locally through a safe expression evaluator rather than Python \`eval\`.
-- **LLM client — \`core/llm_client.py\`:** calls configured providers and applies timeout, retry, and fallback behavior.
-- **API — \`backend/main.py\`:** exposes the routing and telemetry endpoints.
-- **Frontend — \`frontend/\`:** React, Vite, and Tailwind-based interface.
+- **Complexity estimator — `core/estimator.py`:** combines structural query features and TF-IDF n-grams with a Logistic Regression classifier. A rule-based override raises detected medical, legal, financial, and safety queries to the high-risk level.
+- **Orchestrator — `core/orchestrator.py`:** selects the initial tier, applies routing presets, handles retrieval and calculator paths, aggregates confidence, escalates, and coordinates verification.
+- **Retriever — `core/retriever.py`:** indexes local Markdown/text documents with TF-IDF and returns the top matching excerpts. Uploaded PDF, TXT, and Markdown files are also supported by the document extraction flow.
+- **Calculator — `core/tools.py`:** handles supported arithmetic locally through a safe expression evaluator rather than Python `eval`.
+- **LLM client — `core/llm_client.py`:** calls configured providers and applies timeout, retry, and fallback behavior.
+- **API — `backend/main.py`:** exposes the routing and telemetry endpoints.
+- **Frontend — `frontend/`:** React, Vite, and Tailwind-based interface.
 
 ### Model and provider configuration
 
-The current defaults are defined in \`core/config.py\`:
+The current defaults are defined in `core/config.py`:
 
 | Role | Provider | Configured model |
 |---|---|---|
-| Tier 1 | Groq | \`openai/gpt-oss-20b\` |
-| Tier 2 | Groq | \`qwen/qwen3.8-27b\` |
-| Tier 3 | Groq | \`openai/gpt-oss-120b\` |
-| Verifier | Gemini | \`gemini-3.5-flash-lite\` |
-| Backup | OpenRouter | \`google/gemma-4-31b-it:free\` |
+| Tier 1 | Groq | `openai/gpt-oss-20b` |
+| Tier 2 | Groq | `qwen/qwen3.8-27b` |
+| Tier 3 | Groq | `openai/gpt-oss-120b` |
+| Verifier | Gemini | `gemini-3.5-flash-lite` |
+| Backup | OpenRouter | `google/gemma-4-31b-it:free` |
 
-Model identifiers and availability can change. Check \`core/config.py\` and the relevant provider before running the project.
+Model identifiers and availability can change. Check `core/config.py` and the relevant provider before running the project.
 
 ### Routing presets
 
@@ -122,7 +122,7 @@ The orchestrator defines three presets:
 - **Balanced:** a larger budget, Tier 3 maximum, and high-tier verification enabled.
 - **Strict:** the most conservative configured confidence thresholds and the largest budget.
 
-The exact thresholds and token limits are defined in \`PRESETS\` in \`core/orchestrator.py\`.
+The exact thresholds and token limits are defined in `PRESETS` in `core/orchestrator.py`.
 
 ---
 
@@ -143,7 +143,7 @@ The exact thresholds and token limits are defined in \`PRESETS\` in \`core/orche
 
 ## Evaluation and benchmark methodology
 
-The end-to-end benchmark is defined in \`data/benchmark.json\` and executed by \`run_benchmark.py\`. It contains 60 questions across six categories:
+The end-to-end benchmark is defined in `data/benchmark.json` and executed by `run_benchmark.py`. It contains 60 questions across six categories:
 
 | Category | Questions |
 |---|---:|
@@ -155,7 +155,7 @@ The end-to-end benchmark is defined in \`data/benchmark.json\` and executed by \
 | High-risk medical, legal, and financial questions | 10 |
 | **Total** | **60** |
 
-The benchmark runner evaluates answers against keyword-based rubrics. For high-risk questions, the rubric also checks for caution-related language. Questions that return an error are not scored on that attempt and can be retried. \`report.py\` computes metrics over the questions completed by every included system and writes \`results/summary.json\`.
+The benchmark runner evaluates answers against keyword-based rubrics. For high-risk questions, the rubric also checks for caution-related language. Questions that return an error are not scored on that attempt and can be retried. `report.py` computes metrics over the questions completed by every included system and writes `results/summary.json`.
 
 The committed summary reports the following category-level accuracy:
 
@@ -174,13 +174,13 @@ For full metrics, caveats, and reproduction commands, see [docs/benchmark-result
 
 ### Requirements
 
-- Python environment compatible with the packages in \`requirements.txt\`.
+- Python environment compatible with the packages in `requirements.txt`.
 - Node.js and npm for the frontend.
 - API keys for the providers you intend to use.
 
 ### 1. Clone and install backend dependencies
 
-\`\`\`bash
+```bash
 git clone https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture.git
 cd NeuroRoute-Self-Optimizing-AI-Inference-Architecture
 
@@ -193,77 +193,77 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
-\`\`\`
+```
 
 ### 2. Configure API keys
 
-Create a local \`.env\` file in the repository root:
+Create a local `.env` file in the repository root:
 
-\`\`\`dotenv
+```dotenv
 GROQ_API_KEY=your_groq_api_key
 GEMINI_API_KEY=your_gemini_api_key
 OPENROUTER_API_KEY=your_openrouter_api_key
-\`\`\`
+```
 
-Do not commit \`.env\` or paste API keys into issues, logs, or screenshots.
+Do not commit `.env` or paste API keys into issues, logs, or screenshots.
 
 ### 3. Build data and run the benchmark
 
 Run these commands from the repository root:
 
-\`\`\`bash
+```bash
 python build_handbook.py
 python train_router.py
 python build_benchmark.py
 python run_benchmark.py
 python report.py
-\`\`\`
+```
 
-The benchmark uses hosted model APIs and may take time or encounter provider rate limits. The runner stores per-system JSONL results under \`results/\` and can resume from previously recorded question IDs. Use \`python run_benchmark.py --help\` to see options such as selecting systems or limiting the run.
+The benchmark uses hosted model APIs and may take time or encounter provider rate limits. The runner stores per-system JSONL results under `results/` and can resume from previously recorded question IDs. Use `python run_benchmark.py --help` to see options such as selecting systems or limiting the run.
 
 ### 4. Start the backend
 
-\`\`\`bash
+```bash
 uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
-\`\`\`
+```
 
 ### 5. Start the frontend
 
 In a second terminal:
 
-\`\`\`bash
+```bash
 cd frontend
 npm install
-\`\`\`
+```
 
-Create \`frontend/.env\`:
+Create `frontend/.env`:
 
-\`\`\`dotenv
+```dotenv
 VITE_API_URL=http://127.0.0.1:8000
-\`\`\`
+```
 
 Then run:
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
 
 ## API endpoints
 
-The FastAPI application in \`backend/main.py\` exposes:
+The FastAPI application in `backend/main.py` exposes:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | \`/api/health\` | Health check and active configuration |
-| POST | \`/api/route\` | Run adaptive routing for a query or uploaded content |
-| GET | \`/api/benchmark\` | Return the saved benchmark summary when available |
-| GET | \`/api/logs\` | Return recent telemetry records |
+| GET | `/api/health` | Health check and active configuration |
+| POST | `/api/route` | Run adaptive routing for a query or uploaded content |
+| GET | `/api/benchmark` | Return the saved benchmark summary when available |
+| GET | `/api/logs` | Return recent telemetry records |
 
-The route endpoint accepts query and conversation context, routing preset, cache/tier controls, and optional document input. Refer to \`backend/main.py\` for the current request schema and response structure.
+The route endpoint accepts query and conversation context, routing preset, cache/tier controls, and optional document input. Refer to `backend/main.py` for the current request schema and response structure.
 
 ## Repository layout
 
-\`\`\`text
+```text
 .
 ├── app.py                  # Hugging Face Space entry point
 ├── backend/
@@ -283,7 +283,7 @@ The route endpoint accepts query and conversation context, routing preset, cache
 ├── build_benchmark.py      # Generate the benchmark question set
 ├── run_benchmark.py        # Execute benchmark systems
 └── report.py               # Aggregate benchmark results
-\`\`\`
+```
 
 ## Limitations and interpretation
 
@@ -294,7 +294,7 @@ The route endpoint accepts query and conversation context, routing preset, cache
 - **Lexical retrieval.** The local retriever uses TF-IDF; paraphrases and semantically related wording may not retrieve the intended passage.
 - **Template-generated router data.** The labelled routing dataset is partly template-generated. Grouped cross-validation reduces template leakage between folds, but the reported score should not be treated as expected accuracy on diverse live user queries.
 - **Risk detection is not exhaustive.** The rule-based override depends on the patterns implemented in the estimator and can miss risk-sensitive phrasing.
-- **Estimated cost.** Per-token prices are notional values in \`core/config.py\`. The dollar figures in the benchmark are estimates, not actual billing data.
+- **Estimated cost.** Per-token prices are notional values in `core/config.py`. The dollar figures in the benchmark are estimates, not actual billing data.
 - **Variable latency and provider limits.** Hosted API response times, retries, and rate limits can affect latency and fallback behavior.
 - **Not professional advice.** Medical, legal, and financial responses from this research prototype are not a substitute for a qualified professional.
 
